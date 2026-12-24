@@ -83,7 +83,7 @@ export default function Quiz({ data }: { data: QuizData }) {
     >
       {!done ? (
         <Card>
-          <div className="flex items-center justify-between text-xs font-semibold text-stone-500">
+          <div className="flex items-center justify-between text-xs font-semibold text-[#4A4F57]">
             <span>
               Question {step + 1} of {data.questions.length}
             </span>
@@ -105,7 +105,8 @@ export default function Quiz({ data }: { data: QuizData }) {
                 key={o.label}
                 type="button"
                 onClick={() => answer(o.scores)}
-                className="rounded-[22px] border border-stone-200 bg-white px-5 py-4 text-left text-sm font-semibold text-stone-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-stone-300 hover:shadow-lg sm:text-base"
+                style={{ background: t.tint }}
+                className="rounded-[22px] px-5 py-4 text-left text-sm font-semibold text-stone-700 transition-all duration-300 hover:opacity-80 sm:text-base"
               >
                 {o.label}
               </button>
@@ -121,11 +122,11 @@ export default function Quiz({ data }: { data: QuizData }) {
           <h2 className="text-xl font-black tracking-tight text-stone-900 sm:text-2xl">The {ranked.length} possible results</h2>
           <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
             {Object.values(data.results).map((r) => (
-              <div key={r.title} className="rounded-[22px] border border-stone-100 bg-white p-5">
+              <div key={r.title} className="rounded-[22px] bg-white p-5">
                 <p className="text-base font-bold text-stone-900">
                   {r.title}
                 </p>
-                <p className="mt-2 text-sm leading-6 text-stone-500">{r.summary}</p>
+                <p className="mt-2 text-sm leading-6 text-[#4A4F57]">{r.summary}</p>
               </div>
             ))}
           </div>
@@ -134,10 +135,10 @@ export default function Quiz({ data }: { data: QuizData }) {
       {done ? (
         <>
           <Card className="text-center">
-            <span className={`inline-flex items-center rounded-full border px-3.5 py-1.5 text-xs font-semibold tracking-wide ${t.chip}`}>Your result</span>
+            <span className={`inline-flex items-center rounded-lg bg-white px-2.5 py-1 text-[14px] font-bold ${t.accentText}`}>Your result</span>
             <h2 className={`mt-3 text-4xl font-black tracking-tight sm:text-5xl ${t.gradientText} bg-clip-text text-transparent`}>{winner.title}</h2>
-            <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-stone-600 sm:text-base">{winner.summary}</p>
-            {runnerUp && <p className="mt-4 text-xs text-stone-400">Close second: {runnerUp.title}</p>}
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-[#4A4F57] sm:text-base">{winner.summary}</p>
+            {runnerUp && <p className="mt-4 text-xs text-[#4A4F57]">Close second: {runnerUp.title}</p>}
             <div className="mt-6 flex flex-wrap justify-center gap-3">
               <button
                 type="button"
@@ -150,11 +151,11 @@ export default function Quiz({ data }: { data: QuizData }) {
                       setTimeout(() => setCopied(false), 1600);
                     });
                 }}
-                className={`rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition-all duration-300 hover:scale-105 ${t.button}`}
+                className={`rounded-xl px-6 py-3 text-sm font-semibold transition-all duration-300 ${t.button}`}
               >
                 {copied ? "Copied ✓" : "Share my result"}
               </button>
-              <button type="button" onClick={restart} className="rounded-full border border-stone-200 bg-white px-6 py-3 text-sm font-semibold text-stone-700">
+              <button type="button" onClick={restart} className="rounded-xl bg-white px-6 py-3 text-sm font-semibold text-stone-700">
                 Take it again ↻
               </button>
             </div>
@@ -162,7 +163,7 @@ export default function Quiz({ data }: { data: QuizData }) {
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             <Card>
               <h3 className="text-base font-bold text-stone-800">Your strengths</h3>
-              <ul className="mt-4 space-y-2 text-sm leading-6 text-stone-600">
+              <ul className="mt-4 space-y-2 text-sm leading-6 text-[#4A4F57]">
                 {winner.strengths.map((s) => (
                   <li key={s}>✓ {s}</li>
                 ))}
@@ -170,7 +171,7 @@ export default function Quiz({ data }: { data: QuizData }) {
             </Card>
             <Card>
               <h3 className="text-base font-bold text-stone-800">Your next steps</h3>
-              <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-6 text-stone-600">
+              <ol className="mt-4 list-decimal space-y-2 pl-5 text-sm leading-6 text-[#4A4F57]">
                 {winner.next.map((s) => (
                   <li key={s}>{s}</li>
                 ))}
@@ -179,7 +180,7 @@ export default function Quiz({ data }: { data: QuizData }) {
           </div>
           <div className="flex flex-wrap justify-center gap-3">
             {winner.links.map((l) => (
-              <Link key={l.href} href={l.href} className={`rounded-full px-6 py-3 text-sm font-semibold shadow-lg transition-all duration-300 hover:scale-105 ${t.button}`}>
+              <Link key={l.href} href={l.href} className={`rounded-xl px-6 py-3 text-sm font-semibold transition-all duration-300 ${t.button}`}>
                 {l.label} →
               </Link>
             ))}

@@ -91,13 +91,12 @@ export default function LessonDeck() {
             onPointerMove={pos === 0 ? onMove : undefined}
             onPointerUp={pos === 0 ? onUp : undefined}
             onPointerCancel={pos === 0 ? onUp : undefined}
-            className={`relative flex aspect-[2/3] min-w-0 flex-col rounded-[24px] border-2 border-[#ececea] bg-white p-6 [grid-area:1/1] sm:aspect-[4/5] sm:p-7 ${pos === 0 ? "cursor-grab active:cursor-grabbing" : ""}`}
+            className={`relative flex aspect-[2/3] min-w-0 flex-col rounded-[24px] bg-white p-6 [grid-area:1/1] sm:aspect-[4/5] sm:p-7 ${pos === 0 ? "cursor-grab active:cursor-grabbing" : ""}`}
             style={{
               transform,
               opacity: isLeaving ? 0 : 1,
               zIndex: isLeaving ? 4 : 3 - pos,
               transition: start.current !== null && pos === 0 ? "none" : "transform 420ms cubic-bezier(.6,0,.25,1), opacity 420ms",
-              boxShadow: pos === 0 ? "0 6px 0 #ececea" : "0 4px 0 #ececea",
               touchAction: "pan-y",
             }}
           >
@@ -141,8 +140,7 @@ export default function LessonDeck() {
                             className="flex w-full items-center justify-between rounded-2xl border-2 px-4 py-3 text-left font-[family-name:var(--font-geist-mono)] text-[15px] transition-colors"
                             style={{
                               borderColor: show ? (right ? "#22C97A" : "#F26B5B") : "#e6e6e3",
-                              background: show ? (right ? "#E7FAF0" : "#FDECEA") : "#fff",
-                              boxShadow: `0 3px 0 ${show ? (right ? "#22C97A" : "#F26B5B") : "#e6e6e3"}`,
+                              background: show ? (right ? "#D3F6E4" : "#FDECEA") : "#fff",
                             }}
                           >
                             {o}
@@ -176,7 +174,7 @@ export default function LessonDeck() {
                 type="button"
                 tabIndex={pos === 0 ? 0 : -1}
                 onClick={() => { setAuto(false); next(); }}
-                className="rounded-xl border-2 border-[#e6e6e3] bg-white px-4 py-2 text-[14px] font-bold shadow-[0_3px_0_#e6e6e3] transition-transform active:translate-y-[2px] active:shadow-[0_1px_0_#e6e6e3]"
+                className="rounded-xl border-2 border-[#e6e6e3] bg-white px-4 py-2 text-[14px] font-bold transition-opacity hover:opacity-85"
               >
                 Next card →
               </button>

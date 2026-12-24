@@ -23,7 +23,7 @@ export default function Contact() {
     <main className="bg-white px-6 pb-24 pt-28 text-[#121212] sm:px-10 sm:pt-36">
       <div className="mx-auto max-w-6xl">
         <div className="max-w-3xl">
-          <span className="inline-flex rounded-lg bg-[#E6F0FF] px-2.5 py-1 text-[14px] font-bold text-[#0057C2]">Contact</span>
+          <span className="inline-flex rounded-lg bg-[#D9E8FF] px-2.5 py-1 text-[14px] font-bold text-[#0057C2]">Contact</span>
           <h1 className="mt-5 text-[38px] font-extrabold leading-[1] tracking-[-0.025em] sm:text-[56px]">Write to us.</h1>
           <p className="mt-6 text-[18px] leading-8 text-[#3a3a38]">
             Questions about SwipeFuture, feedback, a mistake in a lesson, or just want to say hi? Send an email and we&apos;ll get back to you as

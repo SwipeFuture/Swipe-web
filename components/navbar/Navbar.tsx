@@ -188,7 +188,7 @@ export default function Navbar() {
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <a
               href="/learn"
-              className="hidden rounded-xl bg-[#0072FE] px-4 py-2.5 text-[15px] font-bold text-white shadow-[0_3px_0_#0057C2] transition-transform active:translate-y-[2px] active:shadow-none sm:inline-block"
+              className="hidden rounded-xl bg-[#121212] px-4 py-2.5 text-[15px] font-bold text-white transition-opacity hover:opacity-85 sm:inline-block"
             >
               Start a lesson
             </a>
@@ -236,7 +236,7 @@ export default function Navbar() {
           <a
             href="/learn"
             onClick={() => setMenuOpen(false)}
-            className="mt-8 block rounded-2xl bg-[#0072FE] px-5 py-3.5 text-center text-[16px] font-bold text-white shadow-[0_4px_0_#0057C2]"
+            className="mt-8 block rounded-2xl bg-[#121212] px-5 py-3.5 text-center text-[16px] font-bold text-white"
           >
             Start a free lesson
           </a>

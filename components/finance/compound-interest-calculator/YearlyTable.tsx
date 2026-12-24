@@ -27,7 +27,7 @@ export default function YearlyTable({ years, currency }: { years: YearPoint[]; c
 
       
 
-      <div className="relative overflow-hidden rounded-[32px] sm:rounded-[36px] border border-[#ececea] bg-white p-6 sm:p-9 lg:p-10">
+      <div className="relative overflow-hidden rounded-[32px] sm:rounded-[36px] bg-white p-6 sm:p-9 lg:p-10">
 
         
 
@@ -39,12 +39,12 @@ export default function YearlyTable({ years, currency }: { years: YearPoint[]; c
           }`}
         >
           <table className="w-full min-w-[640px] border-collapse text-sm">
-            <thead className="sticky top-0 z-10 bg-amber-50/95">
+            <thead className="sticky top-0 z-10 bg-[#FFF0B8]">
               <tr>
                 {["Year", "Starting Balance", "Contributions", "Interest Earned", "Ending Balance"].map((label, i) => (
                   <th
                     key={label}
-                    className={`px-4 py-3 text-xs sm:text-sm font-semibold tracking-wide text-amber-800 ${
+                    className={`px-4 py-3 text-xs sm:text-sm font-semibold tracking-wide text-[#8F6E00] ${
                       i === 0 ? "text-left" : "text-right"
                     }`}
                   >
@@ -57,23 +57,23 @@ export default function YearlyTable({ years, currency }: { years: YearPoint[]; c
               {years.map((y, i) => (
                 <tr
                   key={y.year}
-                  className={`transition-colors duration-200 hover:bg-amber-100/50 ${
-                    i % 2 === 0 ? "bg-white" : "bg-amber-50/30"
+                  className={`transition-colors duration-200 hover:bg-[#FFF0B8] ${
+                    i % 2 === 0 ? "bg-white" : "bg-[#FFF0B8]"
                   }`}
                 >
                   <td className="px-4 py-2.5 text-left font-semibold text-stone-700 [font-variant-numeric:tabular-nums]">
                     {y.year}
                   </td>
-                  <td className="px-4 py-2.5 text-right text-stone-600 [font-variant-numeric:tabular-nums]">
+                  <td className="px-4 py-2.5 text-right text-[#4A4F57] [font-variant-numeric:tabular-nums]">
                     {formatCurrency(y.startingBalance, currency)}
                   </td>
-                  <td className="px-4 py-2.5 text-right text-stone-600 [font-variant-numeric:tabular-nums]">
+                  <td className="px-4 py-2.5 text-right text-[#4A4F57] [font-variant-numeric:tabular-nums]">
                     {formatCurrency(y.totalInvested, currency)}
                   </td>
-                  <td className="px-4 py-2.5 text-right text-stone-600 [font-variant-numeric:tabular-nums]">
+                  <td className="px-4 py-2.5 text-right text-[#4A4F57] [font-variant-numeric:tabular-nums]">
                     {formatCurrency(y.interestEarned, currency)}
                   </td>
-                  <td className="px-4 py-2.5 text-right font-semibold text-amber-700 [font-variant-numeric:tabular-nums]">
+                  <td className="px-4 py-2.5 text-right font-semibold text-[#8F6E00] [font-variant-numeric:tabular-nums]">
                     {formatCurrency(y.endingBalance, currency)}
                   </td>
                 </tr>

@@ -39,10 +39,10 @@ function NumberField({
 }) {
   return (
     <label className="block">
-      {label && <span className="text-xs sm:text-sm font-semibold text-stone-600">{label}</span>}
+      {label && <span className="text-xs sm:text-sm font-semibold text-[#4A4F57]">{label}</span>}
       <div className={`relative ${label ? "mt-2" : ""}`}>
         {prefix && (
-          <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-amber-600">
+          <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-[#8F6E00]">
             {prefix}
           </span>
         )}
@@ -64,12 +64,12 @@ function NumberField({
             if (!Number.isFinite(n)) return;
             onChange(clamp(n, min, max));
           }}
-          className={`w-full rounded-2xl border border-amber-200/70 bg-white py-3 text-base font-semibold text-stone-800 shadow-sm outline-none transition-all duration-300 focus:border-amber-400 focus:ring-4 focus:ring-amber-100 [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none disabled:opacity-40 disabled:cursor-not-allowed ${
+          className={`w-full rounded-2xl border border-[#e6e6e3] bg-white py-3 text-base font-semibold text-stone-800 outline-none transition-all duration-300 focus:border-amber-400 focus:ring-4 focus:ring-[#FFF0B8] [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none disabled:opacity-40 disabled:cursor-not-allowed ${
             prefix ? "pl-11" : "pl-4"
           } ${suffix ? "pr-14" : "pr-4"}`}
         />
         {suffix && (
-          <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-stone-400">
+          <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-[#4A4F57]">
             {suffix}
           </span>
         )}
@@ -85,8 +85,8 @@ function Chip({ label, active, onClick }: { label: string; active: boolean; onCl
       onClick={onClick}
       className={`rounded-full px-3.5 py-1.5 text-xs sm:text-sm font-semibold transition-all duration-300 ${
         active
-          ? "bg-amber-600 text-white shadow-md shadow-amber-600/30"
-          : "border border-amber-200 bg-white text-amber-700 hover:bg-amber-50"
+          ? "bg-[#8F6E00] text-white"
+          : "border border-amber-200 bg-white text-[#8F6E00] hover:bg-[#FFF0B8]"
       }`}
     >
       {label}
@@ -125,7 +125,7 @@ export default function InputsCard({
     <div className="group relative">
       
 
-      <div className="relative overflow-hidden rounded-[32px] sm:rounded-[36px] border border-[#ececea] bg-white p-6 sm:p-9 lg:p-10">
+      <div className="relative overflow-hidden rounded-[32px] sm:rounded-[36px] bg-white p-6 sm:p-9 lg:p-10">
 
         
 
@@ -165,7 +165,7 @@ export default function InputsCard({
 
           {/* 5. Annual Interest Rate */}
           <div className="sm:col-span-2">
-            <span className="text-xs sm:text-sm font-semibold text-stone-600">Annual Interest Rate (%)</span>
+            <span className="text-xs sm:text-sm font-semibold text-[#4A4F57]">Annual Interest Rate (%)</span>
             <div className="mt-2.5 flex flex-wrap gap-2">
               {RATE_CHIPS.map((pct) => (
                 <Chip
@@ -200,7 +200,7 @@ export default function InputsCard({
 
           {/* 7. Investment Duration */}
           <div className="sm:col-span-2">
-            <span className="text-xs sm:text-sm font-semibold text-stone-600">Investment Duration (Years)</span>
+            <span className="text-xs sm:text-sm font-semibold text-[#4A4F57]">Investment Duration (Years)</span>
             <div className="mt-2.5 flex flex-wrap gap-2">
               {DURATION_CHIPS.map((yrs) => (
                 <Chip
@@ -226,7 +226,7 @@ export default function InputsCard({
           {/* 8. Optional: Inflation */}
           <div>
             <div className="flex items-center justify-between">
-              <span className="text-xs sm:text-sm font-semibold text-stone-600">Inflation Rate (%)</span>
+              <span className="text-xs sm:text-sm font-semibold text-[#4A4F57]">Inflation Rate (%)</span>
               <ToggleSwitch
                 checked={inflationEnabled}
                 onChange={onInflationEnabledChange}
@@ -250,7 +250,7 @@ export default function InputsCard({
           {/* 9. Optional: Annual Contribution Increase */}
           <div>
             <div className="flex items-center justify-between">
-              <span className="text-xs sm:text-sm font-semibold text-stone-600">Annual Contribution Increase (%)</span>
+              <span className="text-xs sm:text-sm font-semibold text-[#4A4F57]">Annual Contribution Increase (%)</span>
               <ToggleSwitch
                 checked={contributionGrowthEnabled}
                 onChange={onContributionGrowthEnabledChange}

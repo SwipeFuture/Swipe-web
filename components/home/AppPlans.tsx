@@ -5,9 +5,9 @@
 const wide = { fontStretch: "125%" } as const;
 
 const PLANS = [
-  { name: "Free", line: "1,000 tokens a day", detail: "About 10 lessons a day, in every area. Free for as long as you like, no card needed.", face: "#E6F0FF", edge: "#B8D4FF", tag: "Most people start here" },
-  { name: "Go", line: "2,000 tokens a day", detail: "About 20 lessons a day, for when you want to move faster.", face: "#FEF5DA", edge: "#F4DE9C", tag: "Optional" },
-  { name: "Pro", line: "No daily limit", detail: "Learn as much as you want, every day.", face: "#F0EAFE", edge: "#D6C8FB", tag: "Optional" },
+  { name: "Free", line: "1,000 tokens a day", detail: "About 10 lessons a day, in every area. Free for as long as you like, no card needed.", face: "#D9E8FF", edge: "#B8D4FF", tag: "Most people start here" },
+  { name: "Go", line: "2,000 tokens a day", detail: "About 20 lessons a day, for when you want to move faster.", face: "#FFF0B8", edge: "#F4DE9C", tag: "Optional" },
+  { name: "Pro", line: "No daily limit", detail: "Learn as much as you want, every day.", face: "#E6DDFF", edge: "#D6C8FB", tag: "Optional" },
 ];
 
 const FACTS = [
@@ -36,7 +36,7 @@ export default function AppPlans({ headingLevel = "h3" }: { headingLevel?: "h2" 
 
       <div className="mt-8 grid gap-4 md:grid-cols-3">
         {PLANS.map((p) => (
-          <div key={p.name} className="rounded-[24px] p-6" style={{ background: p.face, boxShadow: `0 5px 0 ${p.edge}` }}>
+          <div key={p.name} className="rounded-[24px] p-6" style={{ background: p.face }}>
             <p className="text-[13px] font-bold text-[#121212]/60">{p.tag}</p>
             <p className="mt-1 text-[30px] font-extrabold leading-none" style={wide}>{p.name}</p>
             <p className="mt-3 text-[17px] font-bold">{p.line}</p>

@@ -51,7 +51,7 @@ export function ToolShell({
     return () => cancelAnimationFrame(id);
   }, []);
   return (
-    <section className="relative bg-white pb-24 pt-28 sm:pb-32 sm:pt-36">
+    <section className={`relative ${t.pageBg} pb-24 pt-28 sm:pb-32 sm:pt-36`}>
       <JsonLd
         data={[
           {
@@ -94,7 +94,7 @@ export function ToolShell({
         </Link>
 
         <div className={`mt-8 transition-opacity duration-500 sm:mt-10 ${shown ? "opacity-100" : "opacity-0"}`}>
-          <span className={`inline-flex items-center rounded-lg border px-2.5 py-1 text-[14px] font-bold ${t.chip}`}>{eyebrow}</span>
+          <span className={`inline-flex items-center rounded-lg bg-white px-2.5 py-1 text-[14px] font-bold ${t.accentText}`}>{eyebrow}</span>
           <h1 className="mt-5 text-[38px] font-extrabold leading-[1] tracking-[-0.025em] sm:text-[56px] lg:text-[64px]" style={{ fontStretch: "125%" }}>
             {title} <span style={{ color: t.dark }}>{highlight}</span>
           </h1>
@@ -109,7 +109,7 @@ export function ToolShell({
         {faq && faq.length > 0 && (
           <div className="mt-20 sm:mt-28">
             <h2 className="text-[28px] font-extrabold leading-tight tracking-[-0.02em] sm:text-[36px]" style={{ fontStretch: "125%" }}>Frequently asked questions</h2>
-            <div className="mt-6 max-w-3xl divide-y-2 divide-[#ececea] border-y-2 border-[#ececea]">
+            <div className="mt-6 max-w-3xl divide-y-2 divide-[#121212]/10 border-y-2 border-[#121212]/10">
               {faq.map((f) => (
                 <details key={f.q} className="group py-5">
                   <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-[17px] font-bold">
@@ -131,8 +131,8 @@ export function ToolShell({
                 <Link
                   key={r.href}
                   href={r.href}
-                  className="rounded-xl px-4 py-2.5 text-[15px] font-bold transition-transform duration-200 hover:-translate-y-0.5"
-                  style={{ background: t.tint, color: t.dark }}
+                  className="rounded-xl px-4 py-2.5 text-[15px] font-bold transition-transform duration-200"
+                  style={{ background: "#fff", color: t.dark }}
                 >
                   {r.label} →
                 </Link>
@@ -148,7 +148,7 @@ export function ToolShell({
 
 export function Card({ children, className = "" }: { children: ReactNode; className?: string }) {
   return (
-    <div className={`relative rounded-[24px] border-2 border-[#ececea] bg-white p-6 sm:p-8 ${className}`}>
+    <div className={`relative rounded-[24px] bg-white p-6 sm:p-8 ${className}`}>
       <div className="relative">{children}</div>
     </div>
   );
@@ -199,7 +199,7 @@ export function NumberInput({
             prefix ? (prefix.length > 1 ? "pl-14" : "pl-10") : "pl-4"
           } ${suffix ? "pr-16" : "pr-4"}`}
         />
-        {suffix && <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-stone-400">{suffix}</span>}
+        {suffix && <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-[#4A4F57]">{suffix}</span>}
       </div>
       {hint && <span className="mt-1.5 block text-[13px] text-[#5c5c58]">{hint}</span>}
     </label>
@@ -241,10 +241,10 @@ export function Chips<T extends string | number>({
 export function HeroResult({ theme, label, value, note }: { theme: ToolTheme; label: string; value: string; note?: string }) {
   const t = THEMES[theme];
   return (
-    <div className="rounded-[24px] p-6 sm:p-8" style={{ background: t.tint }}>
-      <span className="text-[15px] font-bold" style={{ color: t.dark }}>{label}</span>
+    <div className="rounded-[24px] p-6 sm:p-8" style={{ background: t.bright }}>
+      <span className="text-[15px] font-bold" style={{ color: "#121212" }}>{label}</span>
       <div className="mt-2 text-[44px] font-extrabold leading-none tracking-[-0.02em] sm:text-[60px]" style={{ fontStretch: "125%" }}>{value}</div>
-      {note && <p className="mt-4 max-w-xl text-[15px] leading-7 text-[#3a3a38]">{note}</p>}
+      {note && <p className="mt-4 max-w-xl text-[15px] leading-7 text-[#121212]">{note}</p>}
     </div>
   );
 }
@@ -253,7 +253,7 @@ export function StatGrid({ items }: { items: { label: string; value: string }[] 
   return (
     <div className="grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
       {items.map((it) => (
-        <div key={it.label} className="border-t-2 border-[#ececea] pt-4">
+        <div key={it.label} className="border-t-2 border-[#121212]/15 pt-4">
           <span className="block text-[14px] font-bold text-[#5c5c58]">{it.label}</span>
           <span className="mt-1.5 block text-[22px] font-extrabold tracking-tight sm:text-[26px]" style={{ fontStretch: "115%" }}>{it.value}</span>
         </div>

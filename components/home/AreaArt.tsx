@@ -1,12 +1,13 @@
-import Swipey from "./Swipey";
+import PhoneShot from "./PhoneShot";
+import Mascot, { AREA_MASCOT } from "./Mascot";
 
-// Flat illustration for the learning-area pages: Swipey on a tile in the area's colour.
+// Flat illustration for the learning-area pages: a real screen of the area with its mascot.
 // Replaces the old 3D "liquid glass" renders (2026-11-10 design: one mascot, flat colours).
 const AREAS = {
-  coding: { bright: "#22E08A", dark: "#127D4D", tint: "#E7FAF0", light: "#B9F5D6" },
-  finance: { bright: "#FBBF24", dark: "#B45309", tint: "#FEF5DA", light: "#FDE9A8" },
-  growth: { bright: "#FB923C", dark: "#C2410C", tint: "#FFEEDF", light: "#FED2AE" },
-  ai: { bright: "#8B5CF6", dark: "#6D28D9", tint: "#F0EAFE", light: "#D6C8FB" },
+  coding: { bright: "#22E08A", dark: "#127D4D", tint: "#D3F6E4", light: "#B9F5D6" },
+  finance: { bright: "#FACC15", dark: "#8F6E00", tint: "#FFF0B8", light: "#FBE58A" },
+  growth: { bright: "#FB923C", dark: "#C2410C", tint: "#FFE1C8", light: "#FED2AE" },
+  ai: { bright: "#8B5CF6", dark: "#6D28D9", tint: "#E6DDFF", light: "#D6C8FB" },
 } as const;
 
 export type ArtArea = keyof typeof AREAS | "all";
@@ -17,16 +18,16 @@ export default function AreaArt({ area, className = "" }: { area: ArtArea; class
       <div className={`grid aspect-square grid-cols-2 gap-3 rounded-[32px] bg-[#F6F6F4] p-6 ${className}`} aria-hidden>
         {(Object.keys(AREAS) as (keyof typeof AREAS)[]).map((k) => (
           <div key={k} className="grid place-items-center rounded-[22px]" style={{ background: AREAS[k].tint }}>
-            <Swipey accent={AREAS[k].bright} accentLight={AREAS[k].light} className="w-[52%]" />
+            <Mascot name={AREA_MASCOT[k]} className="w-[70%]" />
           </div>
         ))}
       </div>
     );
   }
-  const a = AREAS[area];
   return (
-    <div className={`grid aspect-square place-items-center rounded-[32px] ${className}`} style={{ background: a.tint, boxShadow: `0 6px 0 ${a.light}` }} aria-hidden>
-      <Swipey accent={a.bright} accentLight={a.light} className="w-[46%]" />
+    <div className={`flex items-end justify-center gap-[3%] ${className}`} aria-hidden>
+      <PhoneShot eager src={`/app-screens/v2/${area}-home.webp`} alt="" className="order-2 w-[60%] flex-none" />
+      <Mascot eager name={AREA_MASCOT[area]} className="order-1 w-[36%] flex-none" />
     </div>
   );
 }

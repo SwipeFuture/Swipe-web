@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import Swipey from "@/components/home/Swipey";
 
 // Site footer (2026-11-10 design): plain white with a hairline, the Archivo wordmark, link
-// columns and the four Swipeys in the app colours. No glows, blobs or parallax.
+// columns and the mascots from the app. No glows, blobs or parallax.
 
 function InstagramIcon({ className }: { className?: string }) {
   return (
@@ -46,12 +45,7 @@ const COLUMNS = [
   },
 ] as const;
 
-const SWIPEYS = [
-  ["#22E08A", "#B9F5D6"],
-  ["#FBBF24", "#FDE9A8"],
-  ["#FB923C", "#FED2AE"],
-  ["#8B5CF6", "#D6C8FB"],
-] as const;
+const MASCOTS = ["swipey", "byte", "coco", "scout", "lumi", "theo", "miso", "zip"] as const;
 
 export default function Footer() {
   const pathname = usePathname();
@@ -105,8 +99,10 @@ export default function Footer() {
         <div className="mt-14 flex flex-wrap items-end justify-between gap-6 border-t-2 border-[#ececea] pt-6">
           <p className="text-[14px] text-[#5c5c58]">© 2026 SwipeFuture</p>
           <div className="flex items-end gap-2" aria-hidden>
-            {SWIPEYS.map(([accent, light]) => (
-              <Swipey key={accent} accent={accent} accentLight={light} className="w-7" />
+            {MASCOTS.map((m) => (
+              // still pictures here, eight moving ones would be too much
+              // eslint-disable-next-line @next/next/no-img-element
+              <img key={m} src={`/mascots/${m}-still.webp`} alt="" width={375} height={418} loading="lazy" className="h-auto w-9 sm:w-10" />
             ))}
           </div>
         </div>

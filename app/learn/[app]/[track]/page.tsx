@@ -68,22 +68,22 @@ export default async function TrackPage({ params }: { params: Promise<Params> })
         }}
       />
       <div className="relative mx-auto max-w-4xl px-5 sm:px-8">
-        <nav className="flex items-center gap-2 text-xs font-semibold text-stone-500 sm:text-sm">
+        <nav className="flex items-center gap-2 text-xs font-semibold text-[#4A4F57] sm:text-sm">
           <Link href="/learn" className="hover:text-stone-800">Learn</Link>
           <span>/</span>
-          <span className="text-stone-400">{app.area}</span>
+          <span className="text-[#4A4F57]">{app.area}</span>
         </nav>
 
         <header className="mt-8 text-center">
-          <span className={`inline-flex items-center rounded-full border px-3.5 py-1.5 text-xs font-semibold tracking-wide ${t.chip}`}>{app.name} · free lessons</span>
+          <span className={`inline-flex items-center rounded-lg bg-white px-2.5 py-1 text-[14px] font-bold ${t.accentText}`}>{app.name} · free lessons</span>
           <h1 className="mt-5 text-4xl font-black tracking-tight text-black sm:text-6xl">
             Learn <span className={`${t.gradientText} bg-clip-text text-transparent`}>{track.track}</span>
           </h1>
-          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-stone-500 sm:text-lg">
+          <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#4A4F57] sm:text-lg">
             {lessons.length} short lessons from the first two levels of the {track.track} track — real examples, quick checks and a quiz after every chapter. About 5 minutes each.
           </p>
           {first && (
-            <Link href={`${base}/${first.slug}`} className={`mt-8 inline-flex rounded-full px-8 py-4 text-sm font-semibold shadow-lg transition-all hover:scale-105 sm:text-base ${t.button}`}>
+            <Link href={`${base}/${first.slug}`} className={`mt-8 inline-flex rounded-xl px-8 py-4 text-sm font-semibold transition-all sm:text-base ${t.button}`}>
               Start with “{first.title}” →
             </Link>
           )}
@@ -95,7 +95,7 @@ export default async function TrackPage({ params }: { params: Promise<Params> })
               <h2 className="text-xl font-black tracking-tight text-stone-900 sm:text-2xl">Level {lv.number}</h2>
               <div className="mt-5 space-y-5">
                 {lv.chapters.map((ch) => (
-                  <div key={ch.title} className="rounded-[28px] border border-[#ececea] bg-white p-6 shadow-lg sm:p-8">
+                  <div key={ch.title} className="rounded-[28px] bg-white p-6 sm:p-8">
                     <h3 className="text-base font-bold text-stone-800 sm:text-lg">{ch.title}</h3>
                     <ol className="mt-4 space-y-2">
                       {ch.lessons.map((l) => {
@@ -111,7 +111,7 @@ export default async function TrackPage({ params }: { params: Promise<Params> })
                         );
                       })}
                     </ol>
-                    {ch.quiz && <p className="mt-3 pl-3 text-xs font-semibold text-stone-400">+ chapter quiz ({ch.quiz.questions.length} questions) at the end</p>}
+                    {ch.quiz && <p className="mt-3 pl-3 text-xs font-semibold text-[#4A4F57]">+ chapter quiz ({ch.quiz.questions.length} questions) at the end</p>}
                   </div>
                 ))}
               </div>

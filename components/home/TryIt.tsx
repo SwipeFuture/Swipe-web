@@ -16,7 +16,7 @@ export default function TryIt() {
         To put a variable inside a string, you can write an{" "}
         <span
           className="inline-block min-w-[78px] rounded-lg border-2 border-dashed px-2 text-center font-[family-name:var(--font-geist-mono)] text-[14px] transition-colors"
-          style={{ borderColor: done ? "#22C97A" : "#127D4D", background: done ? "#E7FAF0" : "transparent", color: "#127D4D" }}
+          style={{ borderColor: done ? "#22C97A" : "#127D4D", background: done ? "#D3F6E4" : "transparent", color: "#127D4D" }}
         >
           {done ? CORRECT : "____"}
         </span>
@@ -31,8 +31,8 @@ export default function TryIt() {
               key={o}
               type="button"
               onClick={() => setPicked(o)}
-              className="rounded-xl border-2 bg-white px-3 py-1.5 font-[family-name:var(--font-geist-mono)] text-[13px] transition-transform active:translate-y-[2px]"
-              style={{ borderColor: color, boxShadow: `0 3px 0 ${color}`, background: state === "right" ? "#E7FAF0" : state === "wrong" ? "#FDECEA" : "#fff" }}
+              className="rounded-xl border-2 bg-white px-3 py-1.5 font-[family-name:var(--font-geist-mono)] text-[13px] transition-opacity hover:opacity-85"
+              style={{ borderColor: color, background: state === "right" ? "#D3F6E4" : state === "wrong" ? "#FDECEA" : "#fff" }}
             >
               {o}
             </button>

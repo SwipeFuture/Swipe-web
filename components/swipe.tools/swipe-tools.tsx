@@ -407,7 +407,7 @@ export default function SwipeTools() {
 
           <h2 className="mt-6 sm:mt-8 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black leading-[0.95] tracking-[-0.04em] lg:tracking-[-0.05em] text-stone-800">
             Learning{" "}
-            <span className="" style={{ color: "#B45309" }}>
+            <span className="" style={{ color: "#8F6E00" }}>
               Paths
             </span>
           </h2>
@@ -471,7 +471,7 @@ export default function SwipeTools() {
 
                 <h3 className="relative mt-6 sm:mt-8 text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-stone-800">
                   Success{" "}
-                  <span className="" style={{ color: "#B45309" }}>
+                  <span className="" style={{ color: "#8F6E00" }}>
                     Blueprint
                   </span>
                 </h3>

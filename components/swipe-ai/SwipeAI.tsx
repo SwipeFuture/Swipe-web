@@ -74,7 +74,7 @@ function renderInline(text: string): ReactNode[] {
       }
       if (part.length > 1 && part.startsWith("*") && part.endsWith("*")) {
         return (
-          <em key={i} className="italic text-gray-600">
+          <em key={i} className="italic text-[#4A4F57]">
             {part.slice(1, -1)}
           </em>
         );
@@ -94,7 +94,7 @@ function renderLessonText(raw: string): ReactNode[] {
   const flushParagraph = () => {
     if (paragraph.length === 0) return;
     blocks.push(
-      <p key={blocks.length} className="text-sm sm:text-base leading-6 sm:leading-7 text-gray-500">
+      <p key={blocks.length} className="text-sm sm:text-base leading-6 sm:leading-7 text-[#4A4F57]">
         {renderInline(paragraph.join(" "))}
       </p>
     );
@@ -106,7 +106,7 @@ function renderLessonText(raw: string): ReactNode[] {
     blocks.push(
       <ul
         key={blocks.length}
-        className="list-disc pl-5 space-y-1.5 text-sm sm:text-base leading-6 sm:leading-7 text-gray-500"
+        className="list-disc pl-5 space-y-1.5 text-sm sm:text-base leading-6 sm:leading-7 text-[#4A4F57]"
       >
         {list.map((item, i) => (
           <li key={i}>{renderInline(item)}</li>
@@ -129,7 +129,7 @@ function renderLessonText(raw: string): ReactNode[] {
       blocks.push(
         <div
           key={blocks.length}
-          className="h-px w-full bg-white "
+          className="h-px w-full bg-transparent "
         />
       );
       continue;
@@ -186,7 +186,7 @@ function ChapterCard({
       
 
       <div
-        className={`relative h-full flex flex-col overflow-hidden rounded-[32px] sm:rounded-[36px] border border-[#ececea] bg-white transition-all duration-500 ease-out ${
+        className={`relative h-full flex flex-col overflow-hidden rounded-[32px] sm:rounded-[36px] bg-white transition-all duration-500 ease-out ${
           isOpen ? "" : "hover:-translate-y-1.5"
         }`}
       >
@@ -216,8 +216,8 @@ function ChapterCard({
             </div>
 
             <span
-              className={`mt-2 shrink-0 flex items-center justify-center w-8 h-8 rounded-full border border-violet-200 text-violet-600 transition-transform duration-500 ${
-                isOpen ? "rotate-90 bg-violet-600 text-white border-violet-600" : "group-hover:translate-x-0.5"
+              className={`mt-2 shrink-0 flex items-center justify-center w-8 h-8 rounded-full border border-[#D6C8FB] text-[#6D28D9] transition-transform duration-500 ${
+                isOpen ? "rotate-90 bg-[#6D28D9] text-white border-[#D6C8FB]" : "group-hover:translate-x-0.5"
               }`}
             >
               →
@@ -225,7 +225,7 @@ function ChapterCard({
 
           </div>
 
-          <p className="relative mt-4 text-sm sm:text-base leading-6 sm:leading-7 text-gray-500 line-clamp-3">
+          <p className="relative mt-4 text-sm sm:text-base leading-6 sm:leading-7 text-[#4A4F57] line-clamp-3">
             {chapter.summary}
           </p>
 
@@ -240,21 +240,21 @@ function ChapterCard({
           <div className="overflow-hidden">
             <div className="relative px-6 sm:px-8 pb-8 pt-2">
 
-              <div className="h-px w-full bg-white mb-6" />
+              <div className="h-px w-full bg-transparent mb-6" />
 
               {chapter.lesson && Object.values(chapter.lesson).some(Boolean) ? (
                 // Real lesson copy — read as a stacked document, one section after another.
                 <div className="max-w-3xl mx-auto divide-y divide-violet-100">
                   {LESSON_SECTIONS.map(({ key, label }) => (
                     <div key={key} className="py-6 first:pt-0 last:pb-0">
-                      <h4 className="text-base sm:text-lg font-bold tracking-tight text-violet-700">
+                      <h4 className="text-base sm:text-lg font-bold tracking-tight text-[#6D28D9]">
                         {label}
                       </h4>
                       <div className="mt-3 space-y-3">
                         {chapter.lesson?.[key] ? (
                           renderLessonText(chapter.lesson[key]!)
                         ) : (
-                          <p className="text-sm italic text-gray-400">[ Lesson content goes here ]</p>
+                          <p className="text-sm italic text-[#4A4F57]">[ Lesson content goes here ]</p>
                         )}
                       </div>
                     </div>
@@ -266,12 +266,12 @@ function ChapterCard({
                   {LESSON_SECTIONS.map(({ key, label }) => (
                     <div
                       key={key}
-                      className="rounded-2xl border border-violet-100 bg-violet-50/40 p-4 sm:p-5"
+                      className="rounded-2xl bg-[#E6DDFF]/45 p-4 sm:p-5"
                     >
-                      <h4 className="text-sm font-bold tracking-tight text-violet-700">
+                      <h4 className="text-sm font-bold tracking-tight text-[#6D28D9]">
                         {label}
                       </h4>
-                      <p className="mt-1.5 text-sm italic text-gray-400">
+                      <p className="mt-1.5 text-sm italic text-[#4A4F57]">
                         [ Lesson content goes here ]
                       </p>
                     </div>
@@ -356,16 +356,10 @@ export default function SwipeAI() {
     <section
       id="swipe-ai"
       ref={sectionRef}
-      className="relative overflow-hidden bg-white py-24 sm:py-32 lg:py-40 scroll-mt-24"
+      className="relative overflow-hidden bg-[#E6DDFF] py-24 sm:py-32 lg:py-40 scroll-mt-24"
     >
 
       {/* ================= Background — same premium language as the Hero, in electric purple ================= */}
-
-      <div className="absolute inset-0 -z-50 bg-white " />
-
-      
-
-      
 
       <div
         className="absolute inset-0 transition-transform duration-100 ease-out"
@@ -423,7 +417,7 @@ export default function SwipeAI() {
 
           <div className="text-left order-2 lg:order-1">
 
-            <span className="group relative inline-flex items-center rounded-full border border-violet-200 bg-violet-50 px-4 py-2 sm:px-5 text-xs sm:text-sm font-semibold text-violet-700 overflow-hidden">
+            <span className="group relative inline-flex items-center rounded-full bg-white px-4 py-2 sm:px-5 text-xs sm:text-sm font-semibold text-[#6D28D9] overflow-hidden">
               
               <span className="relative">Artificial Intelligence</span>
             </span>
@@ -435,7 +429,7 @@ export default function SwipeAI() {
               </span>
             </h1>
 
-            <p className="mt-6 text-base sm:text-lg leading-7 sm:leading-8 text-gray-500 max-w-xl">
+            <p className="mt-6 text-base sm:text-lg leading-7 sm:leading-8 text-[#4A4F57] max-w-xl">
               Artificial intelligence is one of the most important
               technologies of our generation. SwipeFuture helps you understand it
               from the fundamentals to practical, everyday applications —
@@ -450,7 +444,7 @@ export default function SwipeAI() {
                 <span className="relative">Start a free lesson</span>
                 <span className="relative transition-transform duration-300 group-hover:translate-x-1">→</span>
               </Link>
-                <a href="#chapters" className="inline-flex items-center justify-center rounded-xl border-2 border-[#ececea] bg-white px-7 py-4 text-[17px] font-bold text-[#121212] transition-colors hover:border-[#121212]">Explore topics ↓</a>
+                <a href="#chapters" className="inline-flex items-center justify-center rounded-xl bg-white px-7 py-4 text-[17px] font-bold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white">Explore topics ↓</a>
               </div>
 
             </div>
@@ -469,7 +463,7 @@ export default function SwipeAI() {
         </div>
 
         {/* Divider */}
-        <div className="mt-16 sm:mt-24 lg:mt-28 h-px w-full bg-white " />
+        <div className="mt-16 sm:mt-24 lg:mt-28 h-px w-full bg-transparent " />
 
         {/* ============ About ============ */}
 
@@ -490,7 +484,7 @@ export default function SwipeAI() {
 
           <div className="text-left order-2">
 
-            <span className="inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#F0EAFE", color: "#6D28D9" }}>
+            <span className="inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#fff", color: "#6D28D9" }}>
               Why SwipeFuture
             </span>
 
@@ -501,14 +495,14 @@ export default function SwipeAI() {
               </span>
             </h2>
 
-            <p className="mt-5 text-sm sm:text-base lg:text-lg leading-6 sm:leading-7 lg:leading-8 text-gray-500 max-w-xl">
+            <p className="mt-5 text-sm sm:text-base lg:text-lg leading-6 sm:leading-7 lg:leading-8 text-[#4A4F57] max-w-xl">
               Most people use AI every day without understanding how it
               actually works — what it&apos;s good at, where it fails and
               how to get real value out of it instead of just playing with
               it. SwipeFuture closes that gap.
             </p>
 
-            <p className="mt-4 text-sm sm:text-base lg:text-lg leading-6 sm:leading-7 lg:leading-8 text-gray-500 max-w-xl">
+            <p className="mt-4 text-sm sm:text-base lg:text-lg leading-6 sm:leading-7 lg:leading-8 text-[#4A4F57] max-w-xl">
               AI literacy is quickly becoming as fundamental as computer
               literacy once was. It&apos;s not about becoming an engineer —
               it&apos;s about understanding the tools shaping how we learn,
@@ -523,7 +517,7 @@ export default function SwipeAI() {
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="flex items-center gap-3 rounded-2xl border border-violet-100 bg-violet-50/50 px-4 py-3 text-left"
+                  className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-left"
                 >
                   <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-current opacity-50" aria-hidden />
                   <span className="text-xs sm:text-sm font-semibold text-gray-700">{item.label}</span>
@@ -536,14 +530,14 @@ export default function SwipeAI() {
         </div>
 
         {/* Divider */}
-        <div className="mt-16 sm:mt-24 lg:mt-28 h-px w-full bg-white " />
+        <div className="mt-16 sm:mt-24 lg:mt-28 h-px w-full bg-transparent " />
 
         {/* ============ Chapters ============ */}
 
         <div id="chapters" className="relative mt-16 sm:mt-20 lg:mt-24 scroll-mt-24">
 
           <div className="max-w-3xl">
-            <span className="inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#F0EAFE", color: "#6D28D9" }}>
+            <span className="inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#fff", color: "#6D28D9" }}>
               Learning Chapters
             </span>
             <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-black">
@@ -552,7 +546,7 @@ export default function SwipeAI() {
                 Chapters
               </span>
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-gray-500">
+            <p className="mt-3 text-sm sm:text-base text-[#4A4F57]">
               Tap a chapter to preview what you&apos;ll learn inside.
             </p>
           </div>
@@ -585,7 +579,7 @@ export default function SwipeAI() {
 
           
 
-          <div className="relative overflow-hidden rounded-[36px] sm:rounded-[48px] border border-[#ececea] bg-white p-8 sm:p-12 lg:p-16 text-left">
+          <div className="relative overflow-hidden rounded-[36px] sm:rounded-[48px] bg-white p-8 sm:p-12 lg:p-16 text-left">
 
             
 
@@ -599,7 +593,7 @@ export default function SwipeAI() {
               </span>
             </h2>
 
-            <p className="relative mt-5 text-sm sm:text-base lg:text-lg leading-6 sm:leading-7 lg:leading-8 text-gray-500 max-w-2xl">
+            <p className="relative mt-5 text-sm sm:text-base lg:text-lg leading-6 sm:leading-7 lg:leading-8 text-[#4A4F57] max-w-2xl">
               Tokens, prompts and models explained in short lessons, then you
               try it yourself. Free, and no account needed.
             </p>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import PhoneShot from "@/components/home/PhoneShot";
 import AreaArt from "@/components/home/AreaArt";
 import { useEffect, useRef, useState } from "react";
 import { LANGUAGES, type Language } from "./languages";
@@ -29,15 +30,6 @@ function LanguageSection({
       className="relative scroll-mt-36 flex flex-col lg:flex-row lg:items-center gap-10 lg:gap-12"
     >
 
-      {/* Large index numeral — decorative, typography-only accent */}
-      <span
-        className={`hidden lg:block absolute top-0 select-none text-[10rem] xl:text-[13rem] font-black leading-none text-green-900/20 -z-10 ${
-          alignRight ? "-right-6 xl:-right-10" : "-left-6 xl:-left-10"
-        }`}
-      >
-        {String(index + 1).padStart(2, "0")}
-      </span>
-
       {/* Logo slot — fills the whole empty side of the section. Shows the
           real logo once one exists for this language, otherwise a
           placeholder; no border, just soft rounded corners. */}
@@ -46,16 +38,12 @@ function LanguageSection({
           alignRight ? "lg:order-1" : "lg:order-2"
         }`}
       >
-        <div className="relative w-full aspect-square rounded-[32px] overflow-hidden">
+        <div className="relative w-full">
           
           {language.logo ? (
-            <img
-              src={language.logo}
-              alt={`${language.name} logo`}
-              className="relative w-full h-full object-cover"
-            />
+            <PhoneShot src={language.logo} alt={`A ${language.name} lesson in the SwipeFuture app`} className="mx-auto w-[62%]" />
           ) : (
-            <div className="relative w-full h-full bg-green-50/60 flex flex-col items-center justify-center gap-2 text-green-800/50">
+            <div className="relative w-full h-full bg-[#D3F6E4] flex flex-col items-center justify-center gap-2 text-[#127D4D]">
               <span className="text-4xl">🧩</span>
               <span className="text-sm font-semibold text-center px-6">Logo coming soon</span>
             </div>
@@ -65,7 +53,7 @@ function LanguageSection({
 
       <div className={`w-full lg:w-[58%] xl:w-[54%] text-left ${alignRight ? "lg:order-2" : "lg:order-1"}`}>
 
-        <span className="text-xs font-semibold tracking-wide text-green-700">
+        <span className="text-xs font-semibold tracking-wide text-[#127D4D]">
           {String(index + 1).padStart(2, "0")} / {String(LANGUAGES.length).padStart(2, "0")}
         </span>
 
@@ -73,18 +61,18 @@ function LanguageSection({
           {language.name}
         </h2>
 
-        <p className="mt-2 text-base sm:text-lg font-medium text-green-800">
+        <p className="mt-2 text-base sm:text-lg font-medium text-[#127D4D]">
           {language.tagline}
         </p>
 
-        <p className="mt-6 text-sm sm:text-base leading-6 sm:leading-7 text-gray-500">
+        <p className="mt-6 text-sm sm:text-base leading-6 sm:leading-7 text-[#4A4F57]">
           {language.summary}
         </p>
 
         <div className="mt-8 flex flex-wrap gap-x-10 gap-y-4">
 
           <div>
-            <div className="text-xs font-semibold  text-green-700">
+            <div className="text-xs font-semibold  text-[#127D4D]">
               Best For
             </div>
             <div className="mt-1.5 text-sm sm:text-base text-gray-700 max-w-xs">
@@ -93,7 +81,7 @@ function LanguageSection({
           </div>
 
           <div>
-            <div className="text-xs font-semibold  text-green-700">
+            <div className="text-xs font-semibold  text-[#127D4D]">
               Difficulty
             </div>
             <div className="mt-1.5 text-sm sm:text-base text-gray-700">
@@ -105,7 +93,7 @@ function LanguageSection({
 
         <Link
           href={`/coding/programming-languages/${language.slug}`}
-          className="group relative mt-9 inline-flex items-center gap-2 overflow-hidden rounded-full border border-green-200 bg-green-50 px-6 py-3 text-sm font-semibold text-green-900 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:border-green-300"
+          className="group relative mt-9 inline-flex items-center gap-2 overflow-hidden rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#127D4D] transition-all duration-300 hover:border-[#B9F5D6]"
         >
           <span className="relative">Learn More</span>
           <span className="relative transition-transform duration-300 group-hover:translate-x-1">→</span>
@@ -182,7 +170,7 @@ export default function ProgrammingLanguages() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-white py-24 sm:py-32 lg:py-40 scroll-mt-24"
+      className="relative overflow-hidden bg-[#D3F6E4] py-24 sm:py-32 lg:py-40 scroll-mt-24"
     >
 
       {/* ================= Background — identical language to the Coding page ================= */}
@@ -258,7 +246,7 @@ export default function ProgrammingLanguages() {
 
           <div className="text-left order-2 lg:order-1">
 
-            <span className="relative inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#E7FAF0", color: "#127D4D" }}>
+            <span className="relative inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#fff", color: "#127D4D" }}>
               
               <span className="relative">Coding · Learning Area</span>
             </span>
@@ -270,7 +258,7 @@ export default function ProgrammingLanguages() {
               </span>
             </h1>
 
-            <p className="mt-6 text-base sm:text-lg leading-7 sm:leading-8 text-gray-500 max-w-xl">
+            <p className="mt-6 text-base sm:text-lg leading-7 sm:leading-8 text-[#4A4F57] max-w-xl">
               This section introduces the world&apos;s most popular
               programming languages — what they&apos;re used for, who
               they&apos;re best suited for and how to choose the right one
@@ -315,12 +303,12 @@ export default function ProgrammingLanguages() {
         />
 
         {/* Divider */}
-        <div className="mt-16 sm:mt-24 lg:mt-28 h-px w-full bg-white " />
+        <div className="mt-16 sm:mt-24 lg:mt-28 h-px w-full bg-transparent " />
 
         {/* ============ Table of Contents ============ */}
 
         <div className="sticky top-20 sm:top-24 z-30 mt-10 sm:mt-14 flex justify-center">
-          <nav className="w-full max-w-4xl overflow-x-auto rounded-2xl border-2 border-[#ececea] bg-white px-2 py-2">
+          <nav className="w-full max-w-4xl overflow-x-auto rounded-2xl bg-white px-2 py-2">
             <div className="flex items-center justify-center gap-1 sm:gap-1.5 min-w-max mx-auto">
               {LANGUAGES.map((language) => (
                 <a
@@ -347,7 +335,7 @@ export default function ProgrammingLanguages() {
           {LANGUAGES.map((language, i) => (
             <div key={language.slug}>
               {i > 0 && (
-                <div className="mt-20 sm:mt-24 lg:mt-28 mb-20 sm:mb-24 lg:mb-28 h-px w-full bg-white " />
+                <div className="mt-20 sm:mt-24 lg:mt-28 mb-20 sm:mb-24 lg:mb-28 h-px w-full bg-transparent " />
               )}
               <LanguageSection language={language} index={i} />
             </div>
@@ -374,8 +362,8 @@ export default function ProgrammingLanguages() {
 
             <div className="relative flex flex-col items-center">
 
-              <span className="relative order-1 inline-flex items-center gap-2 rounded-full border border-green-400/30 bg-green-400/10 px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-semibold tracking-wide text-green-300">
-                <span className="w-2 h-2 rounded-full bg-green-400" />
+              <span className="relative order-1 inline-flex items-center gap-2 rounded-full bg-[#D3F6E4]/45 px-5 py-2.5 sm:px-6 sm:py-3 text-xs sm:text-sm font-semibold tracking-wide text-[#127D4D]">
+                <span className="w-2 h-2 rounded-full bg-[#22E08A]" />
                 Coming Soon
               </span>
 
@@ -400,7 +388,7 @@ export default function ProgrammingLanguages() {
               </span>
             </h3>
 
-            <p className="relative mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg leading-6 sm:leading-7 lg:leading-8 text-green-100/70 max-w-2xl mx-auto">
+            <p className="relative mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg leading-6 sm:leading-7 lg:leading-8 text-[#127D4D] max-w-2xl mx-auto">
               SwipeFuture is our upcoming iPhone app for learning to program, plus money, personal growth and AI.
             </p>
 

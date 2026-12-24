@@ -2,7 +2,8 @@ import Link from "next/link";
 import { THEMES } from "./themes";
 import { TOOL_AREAS, type ToolArea } from "@/lib/tools-catalog";
 
-export function ToolCards({ area }: { area: ToolArea }) {
+// `filled`: cards in the area colour, for white pages; otherwise white cards for coloured pages
+export function ToolCards({ area, filled = false }: { area: ToolArea; filled?: boolean }) {
   const t = THEMES[area.theme];
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -10,13 +11,14 @@ export function ToolCards({ area }: { area: ToolArea }) {
         <Link
           key={tool.href}
           href={tool.href}
-          className="group rounded-[26px] border border-[#ececea] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1"
+          style={{ background: filled ? t.tint : "#fff" }}
+          className="group rounded-[26px] p-6 transition-all duration-300"
         >
           <div className="flex items-center justify-between">
-            <span className={`rounded-full border px-3 py-1 text-[11px] font-semibold ${t.chip}`}>{tool.kind}</span>
+            <span className={`rounded-lg border px-2.5 py-1 text-[12px] font-semibold ${filled ? `border-transparent bg-white ${t.accentText}` : t.chip}`}>{tool.kind}</span>
           </div>
           <h3 className="mt-4 text-lg font-bold text-stone-900">{tool.title}</h3>
-          <p className="mt-1 text-sm text-stone-500">{tool.text}</p>
+          <p className="mt-1 text-sm text-[#4A4F57]">{tool.text}</p>
           <span className={`mt-3 inline-block text-sm font-semibold ${t.accentText} transition-transform group-hover:translate-x-1`}>Open →</span>
         </Link>
       ))}
@@ -40,10 +42,10 @@ export function AreaTools({ area }: { area: ToolArea["key"] }) {
           <ToolCards area={a} />
         </div>
         <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link href={a.learn} className={`rounded-full px-7 py-3.5 text-sm font-semibold shadow-lg transition-all hover:scale-105 ${t.button}`}>
+          <Link href={a.learn} className={`rounded-xl px-7 py-3.5 text-sm font-semibold transition-all ${t.button}`}>
             Free {a.label.toLowerCase()} lessons →
           </Link>
-          <Link href="/advisor" className="rounded-full border border-stone-200 bg-white px-7 py-3.5 text-sm font-semibold text-stone-700">
+          <Link href="/advisor" className="rounded-xl bg-white px-7 py-3.5 text-sm font-semibold text-stone-700">
             Find your learning path
           </Link>
         </div>

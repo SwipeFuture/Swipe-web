@@ -88,12 +88,12 @@ export default function EtfCalculator() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-white py-24 sm:py-32 lg:py-40 scroll-mt-24"
+      className="relative overflow-hidden bg-[#FFF0B8] py-24 sm:py-32 lg:py-40 scroll-mt-24"
     >
 
       {/* ================= Background — identical language to the Finance page ================= */}
 
-      <div className="absolute inset-0 -z-50 bg-white " />
+      <div className="absolute inset-0 -z-50 bg-[#FFF0B8] " />
 
       
 
@@ -160,13 +160,13 @@ export default function EtfCalculator() {
           }`}
         >
 
-          <span className="inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#FEF5DA", color: "#B45309" }}>
+          <span className="inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#fff", color: "#8F6E00" }}>
             Finance Tool
           </span>
 
           <h1 className="mt-5 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-black">
             ETF{" "}
-            <span className="" style={{ color: "#B45309" }}>
+            <span className="" style={{ color: "#8F6E00" }}>
               Calculator
             </span>
           </h1>

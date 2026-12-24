@@ -10,11 +10,11 @@
 .wave { transition: transform 0.35s cubic-bezier(0.3, 1.6, 0.5, 1); }
 .tile:hover .wave { transform: translateY(-10px) rotate(-8deg); }
 
-/* chunky "press me" buttons, like a real key */
+/* flat buttons (no 3D edge since 2026-12-24) */
 .press {
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition: opacity 0.15s ease;
 }
-.press:active { transform: translateY(3px); }
+.press:hover { opacity: 0.85; }
 
 @media (prefers-reduced-motion: reduce) {
   .float, .floatSlow, .floatFast { animation: none; }

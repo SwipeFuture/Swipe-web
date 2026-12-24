@@ -8,9 +8,9 @@ import { useAnimatedNumber } from "../shared/useAnimatedNumber";
 
 function StatTile({ label, value }: { label: string; value: string }) {
   return (
-    <div className="group relative rounded-[24px] border border-[#ececea] bg-white p-5 sm:p-6 shadow-lg transition-all duration-500 ease-out hover:-translate-y-1">
+    <div className="group relative rounded-[24px] bg-white p-5 sm:p-6 transition-all duration-500 ease-out">
       
-      <span className="relative block text-xs sm:text-sm font-medium text-stone-500">{label}</span>
+      <span className="relative block text-xs sm:text-sm font-medium text-[#4A4F57]">{label}</span>
       <span className="relative mt-2 block text-xl sm:text-2xl font-bold tracking-tight text-stone-800">
         {value}
       </span>
@@ -37,22 +37,22 @@ export default function ResultsDashboard({
     <div className="relative">
 
       {/* Hero figure */}
-      <div className="group relative overflow-hidden rounded-[32px] sm:rounded-[36px] border border-[#ececea] bg-white p-8 sm:p-12 text-center">
+      <div className="group relative overflow-hidden rounded-[32px] sm:rounded-[36px] bg-white p-8 sm:p-12 text-center">
 
         
         
         
 
-        <span className="relative inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#FEF5DA", color: "#B45309" }}>
+        <span className="relative inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#FFF0B8", color: "#8F6E00" }}>
           Final Balance
         </span>
 
-        <div className="relative mt-4 text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight " style={{ color: "#B45309" }}>
+        <div className="relative mt-4 text-5xl sm:text-6xl lg:text-7xl font-black tracking-tight " style={{ color: "#8F6E00" }}>
           {formatCurrency(animatedFinal, currency)}
         </div>
 
         {inflationEnabled && (
-          <p className="relative mt-4 text-xs sm:text-sm text-stone-500">
+          <p className="relative mt-4 text-xs sm:text-sm text-[#4A4F57]">
             ≈ {formatCurrency(animatedReal, currency)} in today&apos;s purchasing power, adjusted for {formatPercent(inputs.inflationPct)} inflation
           </p>
         )}

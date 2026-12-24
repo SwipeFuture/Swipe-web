@@ -244,7 +244,7 @@ export default function AboutStory() {
         </div>
         <div className="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2">
           {PROCESS.map((s, i) => (
-            <div key={s.n} className={`rounded-[26px] border border-gray-200 bg-white p-6 shadow-sm sm:p-7 ${i === PROCESS.length - 1 ? "sm:col-span-2" : ""}`}>
+            <div key={s.n} className={`rounded-[26px] border border-gray-200 bg-white p-6 sm:p-7 ${i === PROCESS.length - 1 ? "sm:col-span-2" : ""}`}>
               <span className="text-sm font-black text-green-600">{s.n}</span>
               <h3 className="mt-2 text-lg font-bold tracking-tight text-black">{s.title}</h3>
               <p className="mt-2 text-sm leading-7 text-gray-500 sm:text-base">{s.text}</p>

@@ -37,11 +37,11 @@ export default function PromptBuilder() {
 
   const field = (label: string, value: string, set: (v: string) => void, placeholder: string, area = false) => (
     <label className="block">
-      <span className="text-xs font-semibold text-stone-600 sm:text-sm">{label}</span>
+      <span className="text-xs font-semibold text-[#4A4F57] sm:text-sm">{label}</span>
       {area ? (
-        <textarea value={value} onChange={(e) => set(e.target.value)} placeholder={placeholder} rows={2} className={`mt-2 w-full rounded-2xl border bg-white px-4 py-3 text-sm text-stone-800 shadow-sm outline-none focus:ring-4 sm:text-base ${t.ring}`} />
+        <textarea value={value} onChange={(e) => set(e.target.value)} placeholder={placeholder} rows={2} className={`mt-2 w-full rounded-2xl border bg-white px-4 py-3 text-sm text-stone-800 outline-none focus:ring-4 sm:text-base ${t.ring}`} />
       ) : (
-        <input value={value} onChange={(e) => set(e.target.value)} placeholder={placeholder} className={`mt-2 w-full rounded-2xl border bg-white px-4 py-3 text-sm text-stone-800 shadow-sm outline-none focus:ring-4 sm:text-base ${t.ring}`} />
+        <input value={value} onChange={(e) => set(e.target.value)} placeholder={placeholder} className={`mt-2 w-full rounded-2xl border bg-white px-4 py-3 text-sm text-stone-800 outline-none focus:ring-4 sm:text-base ${t.ring}`} />
       )}
     </label>
   );
@@ -71,13 +71,13 @@ export default function PromptBuilder() {
         </div>
         <div className="mt-6 grid grid-cols-1 gap-5 sm:grid-cols-2">
           <div>
-            <span className="text-xs font-semibold text-stone-600 sm:text-sm">Tone</span>
+            <span className="text-xs font-semibold text-[#4A4F57] sm:text-sm">Tone</span>
             <div className="mt-2">
               <Chips theme="ai" options={TONES} value={tone} onChange={setTone} />
             </div>
           </div>
           <div>
-            <span className="text-xs font-semibold text-stone-600 sm:text-sm">Answer format</span>
+            <span className="text-xs font-semibold text-[#4A4F57] sm:text-sm">Answer format</span>
             <div className="mt-2">
               <Chips theme="ai" options={FORMATS} value={format} onChange={setFormat} />
             </div>
@@ -96,7 +96,7 @@ export default function PromptBuilder() {
                 setTimeout(() => setCopied(false), 1600);
               });
             }}
-            className={`rounded-full px-5 py-2.5 text-sm font-semibold shadow-lg transition-all duration-300 hover:scale-105 ${t.button}`}
+            className={`rounded-xl px-5 py-2.5 text-sm font-semibold transition-all duration-300 ${t.button}`}
           >
             {copied ? "Copied ✓" : "Copy prompt"}
           </button>

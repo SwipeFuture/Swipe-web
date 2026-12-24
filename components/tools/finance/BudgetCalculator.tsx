@@ -29,7 +29,7 @@ export default function BudgetCalculator() {
   const parts = [
     { label: "Needs", pct: needsPct, value: needs, color: "bg-stone-800", text: "Rent, groceries, bills, transport, insurance" },
     { label: "Wants", pct: wantsPct, value: wants, color: "bg-orange-400", text: "Eating out, hobbies, shopping, subscriptions" },
-    { label: "Savings & debt", pct: savePct, value: save, color: "bg-amber-500", text: "Emergency fund, extra debt payments, investing" },
+    { label: "Savings & debt", pct: savePct, value: save, color: "bg-[#FACC15]", text: "Emergency fund, extra debt payments, investing" },
   ];
 
   return (
@@ -49,7 +49,7 @@ export default function BudgetCalculator() {
           <CurrencyRow value={currency} onChange={setCurrency} />
           <NumberInput theme="finance" label="Monthly take-home pay" value={income} onChange={setIncome} step={100} prefix={symbolOf(currency)} />
           <div>
-            <span className="text-xs font-semibold text-stone-600 sm:text-sm">Split (needs / wants / savings)</span>
+            <span className="text-xs font-semibold text-[#4A4F57] sm:text-sm">Split (needs / wants / savings)</span>
             <div className="mt-2">
               <Chips theme="finance" options={[...SPLITS]} value={split} onChange={setSplit} />
             </div>
@@ -67,14 +67,14 @@ export default function BudgetCalculator() {
         </div>
         <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
           {parts.map((p) => (
-            <div key={p.label} className="rounded-[22px] border border-[#ececea] bg-white p-5">
+            <div key={p.label} className="rounded-[22px] bg-white p-5">
               <div className="flex items-center gap-2 text-sm font-bold text-stone-800">
                 <span className={`h-3 w-3 rounded-full ${p.color}`} />
                 {p.label} · {p.pct}%
               </div>
               <div className="mt-2 text-2xl font-black tracking-tight text-stone-900">{f(p.value)}</div>
-              <div className="mt-1 text-xs text-stone-500">{f(p.value * 12)} a year</div>
-              <p className="mt-3 text-xs leading-5 text-stone-500">{p.text}</p>
+              <div className="mt-1 text-xs text-[#4A4F57]">{f(p.value * 12)} a year</div>
+              <p className="mt-3 text-xs leading-5 text-[#4A4F57]">{p.text}</p>
             </div>
           ))}
         </div>

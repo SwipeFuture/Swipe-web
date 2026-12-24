@@ -58,7 +58,7 @@ export default function SwipeAppsSection() {
 
             <h2 className="mt-6 sm:mt-8 text-4xl sm:text-5xl md:text-6xl font-black leading-[0.95] tracking-[-0.04em] text-stone-800">
               Also coming{" "}
-              <span className="" style={{ color: "#B45309" }}>
+              <span className="" style={{ color: "#8F6E00" }}>
                 to iPhone.
               </span>
             </h2>

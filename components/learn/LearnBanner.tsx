@@ -8,10 +8,10 @@ import Link from "next/link";
 type Accent = "coding" | "finance" | "growth" | "ai";
 
 const ACCENTS: Record<Accent, { tint: string; light: string; dark: string; bright: string }> = {
-  coding: { tint: "#E7FAF0", light: "#B9F5D6", dark: "#127D4D", bright: "#22E08A" },
-  finance: { tint: "#FEF5DA", light: "#FDE9A8", dark: "#B45309", bright: "#FBBF24" },
-  growth: { tint: "#FFEEDF", light: "#FED2AE", dark: "#C2410C", bright: "#FB923C" },
-  ai: { tint: "#F0EAFE", light: "#D6C8FB", dark: "#6D28D9", bright: "#8B5CF6" },
+  coding: { tint: "#D3F6E4", light: "#B9F5D6", dark: "#127D4D", bright: "#22E08A" },
+  finance: { tint: "#FFF0B8", light: "#FBE58A", dark: "#8F6E00", bright: "#FACC15" },
+  growth: { tint: "#FFE1C8", light: "#FED2AE", dark: "#C2410C", bright: "#FB923C" },
+  ai: { tint: "#E6DDFF", light: "#D6C8FB", dark: "#6D28D9", bright: "#8B5CF6" },
 };
 
 export type BannerLink = { href: string; label: string };
@@ -35,7 +35,7 @@ export default function LearnBanner({
 }) {
   const a = ACCENTS[accent];
   return (
-    <div className={`rounded-[26px] p-7 text-left text-[#121212] sm:p-10 ${className}`} style={{ background: a.tint, boxShadow: `0 5px 0 ${a.light}` }}>
+    <div className={`rounded-[26px] p-7 text-left text-[#121212] sm:p-10 ${className}`} style={{ background: "#fff" }}>
       <div className="flex flex-col gap-7 lg:flex-row lg:items-end lg:justify-between">
         <div className="max-w-xl">
           <span className="inline-flex rounded-lg bg-white px-2.5 py-1 text-[14px] font-bold" style={{ color: a.dark }}>{eyebrow}</span>

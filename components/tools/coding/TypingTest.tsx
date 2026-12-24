@@ -88,7 +88,7 @@ export default function TypingTest() {
       <Card>
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Chips theme="coding" options={Object.keys(SNIPPETS)} value={lang} onChange={(l) => { setLang(l); setRound(0); }} />
-          <button type="button" onClick={() => setRound((r) => r + 1)} className="rounded-full border border-stone-200 bg-white px-4 py-2 text-sm font-semibold text-stone-600">
+          <button type="button" onClick={() => setRound((r) => r + 1)} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-[#4A4F57]">
             New snippet ↻
           </button>
         </div>
@@ -97,7 +97,7 @@ export default function TypingTest() {
             {[...target].map((c, i) => {
               const state = i < typed.length ? (typed[i] === c ? "ok" : "bad") : i === typed.length ? "cur" : "todo";
               const cls =
-                state === "ok" ? "text-emerald-400" : state === "bad" ? "bg-rose-500/40 text-rose-200" : state === "cur" ? "border-l-2 border-emerald-400 text-stone-300" : "text-stone-500";
+                state === "ok" ? "text-[#127D4D]" : state === "bad" ? "bg-rose-500/40 text-rose-200" : state === "cur" ? "border-l-2 border-[#B9F5D6] text-stone-300" : "text-[#4A4F57]";
               return (
                 <span key={i} className={cls}>
                   {c === "\n" ? "↵\n" : c}
@@ -122,7 +122,7 @@ export default function TypingTest() {
             aria-label="Type the code here"
           />
         </div>
-        <p className="mt-3 text-xs text-stone-500">{start ? (end ? "Done! Pick a new snippet to go again." : "Keep going…") : "Click the code and start typing — the timer starts with your first key."}</p>
+        <p className="mt-3 text-xs text-[#4A4F57]">{start ? (end ? "Done! Pick a new snippet to go again." : "Keep going…") : "Click the code and start typing — the timer starts with your first key."}</p>
       </Card>
 
       <HeroResult theme="coding" label={end ? "Your result" : "Live"} value={`${Math.round(wpm)} WPM`} note={`${accuracy.toFixed(0)}% accuracy`} />

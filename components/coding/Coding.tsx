@@ -59,13 +59,13 @@ function AreaCard({ area, revealClass }: { area: LearningArea; revealClass: stri
         {area.title}
       </h3>
 
-      <p className="relative mt-3 text-sm sm:text-base leading-6 sm:leading-7 text-gray-500 flex-1">
+      <p className="relative mt-3 text-sm sm:text-base leading-6 sm:leading-7 text-[#4A4F57] flex-1">
         {area.text}
       </p>
 
-      <div className="relative mt-6 flex items-center gap-2 text-sm font-semibold text-green-900">
+      <div className="relative mt-6 flex items-center gap-2 text-sm font-semibold text-[#127D4D]">
         Explore
-        <span className="flex items-center justify-center w-8 h-8 rounded-full border border-green-300 text-green-800 transition-transform duration-500 group-hover:translate-x-1 group-hover:bg-green-800 group-hover:text-white group-hover:border-green-800">
+        <span className="flex items-center justify-center w-8 h-8 rounded-full border border-[#B9F5D6] text-[#127D4D] transition-transform duration-500 group-hover:translate-x-1 group-hover:bg-[#127D4D] group-hover:text-white group-hover:border-[#B9F5D6]">
           →
         </span>
       </div>
@@ -73,7 +73,7 @@ function AreaCard({ area, revealClass }: { area: LearningArea; revealClass: stri
   );
 
   const cardClassName =
-    "relative h-full flex flex-col cursor-pointer overflow-hidden rounded-[32px] sm:rounded-[36px] border border-[#ececea] bg-white p-7 sm:p-9 transition-all duration-500 ease-out hover:-translate-y-1.5";
+    "relative h-full flex flex-col cursor-pointer overflow-hidden rounded-[32px] sm:rounded-[36px] bg-white p-7 sm:p-9 transition-all duration-500 ease-out";
 
   return (
     <div className={`group relative h-full transition-all duration-700 ease-out ${revealClass}`}>
@@ -158,7 +158,7 @@ export default function Coding() {
     <section
       id="coding"
       ref={sectionRef}
-      className="relative overflow-hidden bg-white py-24 sm:py-32 lg:py-40 scroll-mt-24"
+      className="relative overflow-hidden bg-[#D3F6E4] py-24 sm:py-32 lg:py-40 scroll-mt-24"
     >
 
       {/* ================= Background — same premium language as AI/Finance/Personal Growth, in dark green ================= */}
@@ -235,7 +235,7 @@ export default function Coding() {
 
           <div className="text-left order-2 lg:order-1">
 
-            <span className="relative inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#E7FAF0", color: "#127D4D" }}>
+            <span className="relative inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#fff", color: "#127D4D" }}>
               
               <span className="relative">Coding</span>
             </span>
@@ -247,7 +247,7 @@ export default function Coding() {
               </span>
             </h1>
 
-            <p className="mt-6 text-base sm:text-lg leading-7 sm:leading-8 text-gray-500 max-w-xl">
+            <p className="mt-6 text-base sm:text-lg leading-7 sm:leading-8 text-[#4A4F57] max-w-xl">
               Learn how software is built, explore modern programming and
               discover the technologies behind today&apos;s digital world.
             </p>
@@ -259,7 +259,7 @@ export default function Coding() {
                 <span className="relative">Start a free lesson</span>
                 <span className="relative transition-transform duration-300 group-hover:translate-x-1">→</span>
               </Link>
-                <a href="#learning-areas" className="inline-flex items-center justify-center rounded-xl border-2 border-[#ececea] bg-white px-7 py-4 text-[17px] font-bold text-[#121212] transition-colors hover:border-[#121212]">Explore topics ↓</a>
+                <a href="#learning-areas" className="inline-flex items-center justify-center rounded-xl bg-white px-7 py-4 text-[17px] font-bold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white">Explore topics ↓</a>
               </div>
 
             </div>
@@ -277,7 +277,7 @@ export default function Coding() {
         </div>
 
         {/* Divider */}
-        <div className="mt-16 sm:mt-24 lg:mt-28 h-px w-full bg-white " />
+        <div className="mt-16 sm:mt-24 lg:mt-28 h-px w-full bg-transparent " />
 
         {/* ============ Introduction ============ */}
 
@@ -298,7 +298,7 @@ export default function Coding() {
 
           <div className="text-left order-2">
 
-            <span className="inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#E7FAF0", color: "#127D4D" }}>
+            <span className="inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#fff", color: "#127D4D" }}>
               Why Coding
             </span>
 
@@ -309,14 +309,14 @@ export default function Coding() {
               </span>
             </h2>
 
-            <p className="mt-5 text-sm sm:text-base lg:text-lg leading-6 sm:leading-7 lg:leading-8 text-gray-500 max-w-xl">
+            <p className="mt-5 text-sm sm:text-base lg:text-lg leading-6 sm:leading-7 lg:leading-8 text-[#4A4F57] max-w-xl">
               Coding is the process of giving instructions to a computer —
               turning ideas into software that runs on the devices we use
               every day. It&apos;s one of the most valuable skills you can
               learn today, opening doors across nearly every industry.
             </p>
 
-            <p className="mt-4 text-sm sm:text-base lg:text-lg leading-6 sm:leading-7 lg:leading-8 text-gray-500 max-w-xl">
+            <p className="mt-4 text-sm sm:text-base lg:text-lg leading-6 sm:leading-7 lg:leading-8 text-[#4A4F57] max-w-xl">
               Every website, app, and AI system you interact with is powered
               by code. This page is your starting point — a quick overview
               of the main areas of programming before diving deeper with
@@ -331,7 +331,7 @@ export default function Coding() {
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="flex items-center gap-3 rounded-2xl border border-green-100 bg-green-50/50 px-4 py-3 text-left"
+                  className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-left"
                 >
                   <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-current opacity-50" aria-hidden />
                   <span className="text-xs sm:text-sm font-semibold text-gray-700">{item.label}</span>
@@ -344,14 +344,14 @@ export default function Coding() {
         </div>
 
         {/* Divider */}
-        <div className="mt-16 sm:mt-24 lg:mt-28 h-px w-full bg-white " />
+        <div className="mt-16 sm:mt-24 lg:mt-28 h-px w-full bg-transparent " />
 
         {/* ============ Learning Areas ============ */}
 
         <div id="learning-areas" className="relative mt-16 sm:mt-20 lg:mt-24 scroll-mt-24">
 
           <div className="max-w-3xl">
-            <span className="inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#E7FAF0", color: "#127D4D" }}>
+            <span className="inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#fff", color: "#127D4D" }}>
               Learning Areas
             </span>
             <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-black">
@@ -360,7 +360,7 @@ export default function Coding() {
                 Start
               </span>
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-gray-500">
+            <p className="mt-3 text-sm sm:text-base text-[#4A4F57]">
               Five areas that make up the world of programming.
             </p>
           </div>
@@ -391,7 +391,7 @@ export default function Coding() {
 
           
 
-          <div className="relative overflow-hidden rounded-[36px] sm:rounded-[48px] border border-[#ececea] bg-white p-8 sm:p-12 lg:p-16 text-left">
+          <div className="relative overflow-hidden rounded-[36px] sm:rounded-[48px] bg-white p-8 sm:p-12 lg:p-16 text-left">
 
             
 
@@ -405,7 +405,7 @@ export default function Coding() {
               </span>
             </h2>
 
-            <p className="relative mt-5 text-sm sm:text-base lg:text-lg leading-6 sm:leading-7 lg:leading-8 text-gray-500 max-w-2xl">
+            <p className="relative mt-5 text-sm sm:text-base lg:text-lg leading-6 sm:leading-7 lg:leading-8 text-[#4A4F57] max-w-2xl">
               Every track begins with what the language is and why people
               use it. Five minutes a lesson, no account needed.
             </p>

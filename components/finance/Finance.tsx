@@ -74,7 +74,7 @@ function renderInline(text: string): ReactNode[] {
       }
       if (part.length > 1 && part.startsWith("*") && part.endsWith("*")) {
         return (
-          <em key={i} className="italic text-gray-600">
+          <em key={i} className="italic text-[#4A4F57]">
             {part.slice(1, -1)}
           </em>
         );
@@ -94,7 +94,7 @@ function renderLessonText(raw: string): ReactNode[] {
   const flushParagraph = () => {
     if (paragraph.length === 0) return;
     blocks.push(
-      <p key={blocks.length} className="text-sm sm:text-base leading-6 sm:leading-7 text-gray-500">
+      <p key={blocks.length} className="text-sm sm:text-base leading-6 sm:leading-7 text-[#4A4F57]">
         {renderInline(paragraph.join(" "))}
       </p>
     );
@@ -106,7 +106,7 @@ function renderLessonText(raw: string): ReactNode[] {
     blocks.push(
       <ul
         key={blocks.length}
-        className="list-disc pl-5 space-y-1.5 text-sm sm:text-base leading-6 sm:leading-7 text-gray-500"
+        className="list-disc pl-5 space-y-1.5 text-sm sm:text-base leading-6 sm:leading-7 text-[#4A4F57]"
       >
         {list.map((item, i) => (
           <li key={i}>{renderInline(item)}</li>
@@ -129,7 +129,7 @@ function renderLessonText(raw: string): ReactNode[] {
       blocks.push(
         <div
           key={blocks.length}
-          className="h-px w-full bg-white "
+          className="h-px w-full bg-transparent "
         />
       );
       continue;
@@ -186,7 +186,7 @@ function ChapterCard({
       
 
       <div
-        className={`relative h-full flex flex-col overflow-hidden rounded-[32px] sm:rounded-[36px] border border-[#ececea] bg-white transition-all duration-500 ease-out ${
+        className={`relative h-full flex flex-col overflow-hidden rounded-[32px] sm:rounded-[36px] bg-white transition-all duration-500 ease-out ${
           isOpen ? "" : "hover:-translate-y-1.5"
         }`}
       >
@@ -205,7 +205,7 @@ function ChapterCard({
             <div className="flex items-center gap-4">
 
               <div>
-                <span className="text-[13px] font-bold text-[#B45309]">
+                <span className="text-[13px] font-bold text-[#8F6E00]">
                   Chapter {chapter.number}
                 </span>
                 <h3 className="mt-0.5 text-lg sm:text-xl font-bold tracking-tight text-black">
@@ -216,8 +216,8 @@ function ChapterCard({
             </div>
 
             <span
-              className={`mt-2 shrink-0 flex items-center justify-center w-8 h-8 rounded-full border border-amber-200 text-amber-600 transition-transform duration-500 ${
-                isOpen ? "rotate-90 bg-amber-600 text-white border-amber-600" : "group-hover:translate-x-0.5"
+              className={`mt-2 shrink-0 flex items-center justify-center w-8 h-8 rounded-full border border-[#FBE58A] text-[#8F6E00] transition-transform duration-500 ${
+                isOpen ? "rotate-90 bg-[#8F6E00] text-white border-[#FBE58A]" : "group-hover:translate-x-0.5"
               }`}
             >
               →
@@ -225,7 +225,7 @@ function ChapterCard({
 
           </div>
 
-          <p className="relative mt-4 text-sm sm:text-base leading-6 sm:leading-7 text-gray-500 line-clamp-3">
+          <p className="relative mt-4 text-sm sm:text-base leading-6 sm:leading-7 text-[#4A4F57] line-clamp-3">
             {chapter.summary}
           </p>
 
@@ -240,21 +240,21 @@ function ChapterCard({
           <div className="overflow-hidden">
             <div className="relative px-6 sm:px-8 pb-8 pt-2">
 
-              <div className="h-px w-full bg-white mb-6" />
+              <div className="h-px w-full bg-transparent mb-6" />
 
               {chapter.lesson && Object.values(chapter.lesson).some(Boolean) ? (
                 // Real lesson copy — read as a stacked document, one section after another.
                 <div className="max-w-3xl mx-auto divide-y divide-amber-100">
                   {LESSON_SECTIONS.map(({ key, label }) => (
                     <div key={key} className="py-6 first:pt-0 last:pb-0">
-                      <h4 className="text-base sm:text-lg font-bold tracking-tight text-amber-700">
+                      <h4 className="text-base sm:text-lg font-bold tracking-tight text-[#8F6E00]">
                         {label}
                       </h4>
                       <div className="mt-3 space-y-3">
                         {chapter.lesson?.[key] ? (
                           renderLessonText(chapter.lesson[key]!)
                         ) : (
-                          <p className="text-sm italic text-gray-400">[ Lesson content goes here ]</p>
+                          <p className="text-sm italic text-[#4A4F57]">[ Lesson content goes here ]</p>
                         )}
                       </div>
                     </div>
@@ -266,12 +266,12 @@ function ChapterCard({
                   {LESSON_SECTIONS.map(({ key, label }) => (
                     <div
                       key={key}
-                      className="rounded-2xl border border-amber-100 bg-amber-50/40 p-4 sm:p-5"
+                      className="rounded-2xl bg-[#FFF0B8]/45 p-4 sm:p-5"
                     >
-                      <h4 className="text-sm font-bold tracking-tight text-amber-700">
+                      <h4 className="text-sm font-bold tracking-tight text-[#8F6E00]">
                         {label}
                       </h4>
-                      <p className="mt-1.5 text-sm italic text-gray-400">
+                      <p className="mt-1.5 text-sm italic text-[#4A4F57]">
                         [ Lesson content goes here ]
                       </p>
                     </div>
@@ -280,11 +280,11 @@ function ChapterCard({
               )}
 
               {chapter.number === "05" && (
-                <div className="max-w-3xl mx-auto mt-8 rounded-[28px] border border-amber-200/70 bg-white p-6 sm:p-8 text-center">
+                <div className="max-w-3xl mx-auto mt-8 rounded-[28px] bg-white p-6 sm:p-8 text-center">
                   <h4 className="text-lg sm:text-xl font-bold tracking-tight text-black">
                     Practice What You&apos;ve Learned
                   </h4>
-                  <p className="mt-3 text-sm sm:text-base leading-6 sm:leading-7 text-gray-600 max-w-xl mx-auto">
+                  <p className="mt-3 text-sm sm:text-base leading-6 sm:leading-7 text-[#4A4F57] max-w-xl mx-auto">
                     Use the SwipeFuture ETF Calculator to experiment with
                     different monthly investments, expected returns and
                     investment durations. Instantly see how long-term
@@ -303,11 +303,11 @@ function ChapterCard({
               )}
 
               {chapter.number === "07" && (
-                <div className="max-w-3xl mx-auto mt-8 rounded-[28px] border border-amber-200/70 bg-white p-6 sm:p-8 text-center">
+                <div className="max-w-3xl mx-auto mt-8 rounded-[28px] bg-white p-6 sm:p-8 text-center">
                   <h4 className="text-lg sm:text-xl font-bold tracking-tight text-black">
                     Try the Compound Interest Calculator
                   </h4>
-                  <p className="mt-3 text-sm sm:text-base leading-6 sm:leading-7 text-gray-600 max-w-xl mx-auto">
+                  <p className="mt-3 text-sm sm:text-base leading-6 sm:leading-7 text-[#4A4F57] max-w-xl mx-auto">
                     Experiment with different interest rates, contribution
                     amounts and compounding frequencies to see how compound
                     interest can dramatically increase your wealth over
@@ -352,7 +352,7 @@ function ToolCard({
 
       
 
-      <div className="relative h-full flex flex-col overflow-hidden rounded-[32px] sm:rounded-[36px] border border-[#ececea] bg-white p-7 sm:p-9 transition-all duration-500 ease-out hover:-translate-y-1.5">
+      <div className="relative h-full flex flex-col overflow-hidden rounded-[32px] sm:rounded-[36px] bg-white p-7 sm:p-9 transition-all duration-500 ease-out">
 
         
 
@@ -360,7 +360,7 @@ function ToolCard({
           {title}
         </h3>
 
-        <p className="relative mt-3 text-sm sm:text-base leading-6 sm:leading-7 text-gray-500 flex-1">
+        <p className="relative mt-3 text-sm sm:text-base leading-6 sm:leading-7 text-[#4A4F57] flex-1">
           {description}
         </p>
 
@@ -377,9 +377,9 @@ function ToolCard({
           <button
             type="button"
             disabled
-            className="relative mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-amber-200 bg-amber-50 px-5 py-2.5 text-sm font-semibold text-amber-700 cursor-not-allowed"
+            className="relative mt-6 inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-semibold text-[#8F6E00] cursor-not-allowed"
           >
-            <span className="w-1.5 h-1.5 rounded-full bg-amber-400" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#FACC15]" />
             Coming Soon
           </button>
         )}
@@ -463,16 +463,10 @@ export default function Finance() {
     <section
       id="finance"
       ref={sectionRef}
-      className="relative overflow-hidden bg-white py-24 sm:py-32 lg:py-40 scroll-mt-24"
+      className="relative overflow-hidden bg-[#FFF0B8] py-24 sm:py-32 lg:py-40 scroll-mt-24"
     >
 
       {/* ================= Background — same premium language as AI/Personal Growth, in amber/gold ================= */}
-
-      <div className="absolute inset-0 -z-50 bg-white " />
-
-      
-
-      
 
       <div
         className="absolute inset-0 transition-transform duration-100 ease-out"
@@ -531,7 +525,7 @@ export default function Finance() {
 
           <div className="text-left order-2 lg:order-1">
 
-            <span className="group relative inline-flex items-center rounded-full border border-amber-200 bg-amber-50 px-4 py-2 sm:px-5 text-xs sm:text-sm font-semibold text-amber-700 overflow-hidden">
+            <span className="group relative inline-flex items-center rounded-full bg-white px-4 py-2 sm:px-5 text-xs sm:text-sm font-semibold text-[#8F6E00] overflow-hidden">
               
               <span className="relative">Finance Learning</span>
             </span>
@@ -539,12 +533,12 @@ export default function Finance() {
             <h1 className="mt-6 sm:mt-8 text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight leading-[0.95] text-black">
               Money, explained
               <br />
-              <span className="" style={{ color: "#B45309" }}>
+              <span className="" style={{ color: "#8F6E00" }}>
                 without the jargon.
               </span>
             </h1>
 
-            <p className="mt-6 text-base sm:text-lg leading-7 sm:leading-8 text-gray-500 max-w-xl">
+            <p className="mt-6 text-base sm:text-lg leading-7 sm:leading-8 text-[#4A4F57] max-w-xl">
               Learn the fundamentals of personal finance, investing, saving
               and long-term wealth building. SwipeFuture teaches practical
               financial knowledge that helps people make smarter money
@@ -558,7 +552,7 @@ export default function Finance() {
                 <span className="relative">Start a free lesson</span>
                 <span className="relative transition-transform duration-300 group-hover:translate-x-1">→</span>
               </Link>
-                <a href="#chapters" className="inline-flex items-center justify-center rounded-xl border-2 border-[#ececea] bg-white px-7 py-4 text-[17px] font-bold text-[#121212] transition-colors hover:border-[#121212]">Explore topics ↓</a>
+                <a href="#chapters" className="inline-flex items-center justify-center rounded-xl bg-white px-7 py-4 text-[17px] font-bold text-[#121212] transition-colors hover:bg-[#121212] hover:text-white">Explore topics ↓</a>
               </div>
 
             </div>
@@ -576,7 +570,7 @@ export default function Finance() {
         </div>
 
         {/* Divider */}
-        <div className="mt-16 sm:mt-24 lg:mt-28 h-px w-full bg-white " />
+        <div className="mt-16 sm:mt-24 lg:mt-28 h-px w-full bg-transparent " />
 
         {/* ============ About ============ */}
 
@@ -597,7 +591,7 @@ export default function Finance() {
 
           <div className="text-left order-2">
 
-            <span className="inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#FEF5DA", color: "#B45309" }}>
+            <span className="inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#fff", color: "#8F6E00" }}>
               Why SwipeFuture
             </span>
 
@@ -608,7 +602,7 @@ export default function Finance() {
               </span>
             </h2>
 
-            <p className="mt-5 text-sm sm:text-base lg:text-lg leading-6 sm:leading-7 lg:leading-8 text-gray-500 max-w-xl">
+            <p className="mt-5 text-sm sm:text-base lg:text-lg leading-6 sm:leading-7 lg:leading-8 text-[#4A4F57] max-w-xl">
               Most schools teach algebra and history, but rarely explain how
               interest, investing, credit or taxes actually work. SwipeFuture
               Finance closes that gap — turning money from a source of
@@ -616,7 +610,7 @@ export default function Finance() {
               control.
             </p>
 
-            <p className="mt-4 text-sm sm:text-base lg:text-lg leading-6 sm:leading-7 lg:leading-8 text-gray-500 max-w-xl">
+            <p className="mt-4 text-sm sm:text-base lg:text-lg leading-6 sm:leading-7 lg:leading-8 text-[#4A4F57] max-w-xl">
               Financial literacy is one of the highest-leverage skills you
               can build. It&apos;s not about getting rich overnight —
               it&apos;s about making informed, confident decisions with the
@@ -631,7 +625,7 @@ export default function Finance() {
               ].map((item) => (
                 <div
                   key={item.label}
-                  className="flex items-center gap-3 rounded-2xl border border-amber-100 bg-amber-50/50 px-4 py-3 text-left"
+                  className="flex items-center gap-3 rounded-2xl bg-white px-4 py-3 text-left"
                 >
                   <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-current opacity-50" aria-hidden />
                   <span className="text-xs sm:text-sm font-semibold text-stone-700">{item.label}</span>
@@ -644,14 +638,14 @@ export default function Finance() {
         </div>
 
         {/* Divider */}
-        <div className="mt-16 sm:mt-24 lg:mt-28 h-px w-full bg-white " />
+        <div className="mt-16 sm:mt-24 lg:mt-28 h-px w-full bg-transparent " />
 
         {/* ============ Chapters ============ */}
 
         <div id="chapters" className="relative mt-16 sm:mt-20 lg:mt-24 scroll-mt-24">
 
           <div className="max-w-3xl">
-            <span className="inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#FEF5DA", color: "#B45309" }}>
+            <span className="inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#fff", color: "#8F6E00" }}>
               Learning Chapters
             </span>
             <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-black">
@@ -660,7 +654,7 @@ export default function Finance() {
                 Chapters
               </span>
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-gray-500">
+            <p className="mt-3 text-sm sm:text-base text-[#4A4F57]">
               Tap a chapter to preview what you&apos;ll learn inside.
             </p>
           </div>
@@ -683,14 +677,14 @@ export default function Finance() {
         </div>
 
         {/* Divider */}
-        <div className="mt-16 sm:mt-24 lg:mt-28 h-px w-full bg-white " />
+        <div className="mt-16 sm:mt-24 lg:mt-28 h-px w-full bg-transparent " />
 
         {/* ============ Finance Tools ============ */}
 
         <div className="relative mt-16 sm:mt-24 lg:mt-28">
 
           <div className="max-w-3xl">
-            <span className="inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#FEF5DA", color: "#B45309" }}>
+            <span className="inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#fff", color: "#8F6E00" }}>
               Practical Tools
             </span>
             <h2 className="mt-5 text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-black">
@@ -699,7 +693,7 @@ export default function Finance() {
                 Tools
               </span>
             </h2>
-            <p className="mt-3 text-sm sm:text-base text-gray-500">
+            <p className="mt-3 text-sm sm:text-base text-[#4A4F57]">
               Practical calculators that help you apply what you learn.
             </p>
           </div>
@@ -737,7 +731,7 @@ export default function Finance() {
 
           
 
-          <div className="relative overflow-hidden rounded-[36px] sm:rounded-[48px] border border-[#ececea] bg-white p-8 sm:p-12 lg:p-16 text-left">
+          <div className="relative overflow-hidden rounded-[36px] sm:rounded-[48px] bg-white p-8 sm:p-12 lg:p-16 text-left">
 
             
 
@@ -751,7 +745,7 @@ export default function Finance() {
               </span>
             </h2>
 
-            <p className="relative mt-5 text-sm sm:text-base lg:text-lg leading-6 sm:leading-7 lg:leading-8 text-gray-500 max-w-2xl">
+            <p className="relative mt-5 text-sm sm:text-base lg:text-lg leading-6 sm:leading-7 lg:leading-8 text-[#4A4F57] max-w-2xl">
               Budgeting, saving, credit and investing in short lessons with
               real numbers. Free, and no account needed.
             </p>

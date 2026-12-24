@@ -49,7 +49,7 @@ export default function LearnPage() {
                   <div>
                     <span className={`text-xs font-bold  ${t.accentText}`}>{app.name}</span>
                     <h2 className="mt-2 text-3xl font-black tracking-tight text-stone-900 sm:text-4xl">{app.area}</h2>
-                    <p className="mt-2 max-w-xl text-sm text-stone-500 sm:text-base">{app.blurb}</p>
+                    <p className="mt-2 max-w-xl text-sm text-[#4A4F57] sm:text-base">{app.blurb}</p>
                   </div>
                 </div>
                 <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -57,9 +57,9 @@ export default function LearnPage() {
                     <Link
                       key={tr.slug}
                       href={`/learn/${app.url}/${tr.slug}`}
-                      className="group rounded-[26px] border border-[#ececea] bg-white p-6 shadow-sm transition-all duration-300 hover:-translate-y-1"
+                      style={{ background: t.tint }} className="group rounded-[26px] p-6 transition-all duration-300"
                     >
-                      <div className={`inline-flex rounded-lg border px-2.5 py-1 text-[12px] font-semibold ${t.chip}`}>{tr.lessons} free lessons</div>
+                      <div className={`inline-flex rounded-lg border px-2.5 py-1 border-transparent bg-white text-[12px] font-semibold ${t.accentText}`}>{tr.lessons} free lessons</div>
                       <h3 className="mt-4 text-lg font-bold text-stone-900">{tr.track}</h3>
                       <span className={`mt-3 inline-block text-sm font-semibold ${t.accentText} transition-transform group-hover:translate-x-1`}>Start learning →</span>
                     </Link>

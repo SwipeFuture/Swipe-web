@@ -46,7 +46,7 @@ export default function EmergencyFundCalculator() {
             <NumberInput theme="finance" label="You can save per month" value={monthly} onChange={setMonthly} step={25} prefix={symbolOf(currency)} />
           </div>
           <div>
-            <span className="text-xs font-semibold text-stone-600 sm:text-sm">Months of expenses to cover</span>
+            <span className="text-xs font-semibold text-[#4A4F57] sm:text-sm">Months of expenses to cover</span>
             <div className="mt-2">
               <Chips theme="finance" options={MONTHS} value={months} onChange={setMonths} format={(m) => `${m} months`} />
             </div>
@@ -66,13 +66,13 @@ export default function EmergencyFundCalculator() {
           <span>Progress</span>
           <span>{pct.toFixed(0)}%</span>
         </div>
-        <div className="mt-3 h-4 overflow-hidden rounded-full bg-amber-100">
-          <div className="h-full rounded-full bg-white transition-all duration-700" style={{ width: `${pct}%` }} />
+        <div className="mt-3 h-4 overflow-hidden rounded-full bg-[#FFF0B8]">
+          <div className="h-full rounded-full bg-[#FACC15] transition-all duration-700" style={{ width: `${pct}%` }} />
         </div>
         <div className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4">
           {MONTHS.map((m) => (
-            <div key={m} className={`rounded-2xl border p-4 text-center ${current >= expenses * m ? "border-amber-300 bg-amber-50" : "border-stone-200 bg-white"}`}>
-              <div className="text-xs font-semibold text-stone-500">{m} months</div>
+            <div key={m} className={`rounded-2xl border p-4 text-center ${current >= expenses * m ? "border-amber-300 bg-[#FFF0B8]" : "border-stone-200 bg-white"}`}>
+              <div className="text-xs font-semibold text-[#4A4F57]">{m} months</div>
               <div className="mt-1 text-base font-bold text-stone-800">{f(expenses * m)}</div>
               <div className="mt-1 text-xs">{current >= expenses * m ? "✅ covered" : "not yet"}</div>
             </div>

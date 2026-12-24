@@ -108,7 +108,7 @@ export default function GrowthChart({ years, currency }: { years: YearPoint[]; c
 
       
 
-      <div className="relative overflow-hidden rounded-[32px] sm:rounded-[36px] border border-[#ececea] bg-white p-6 sm:p-9 lg:p-10">
+      <div className="relative overflow-hidden rounded-[32px] sm:rounded-[36px] bg-white p-6 sm:p-9 lg:p-10">
 
         
 
@@ -116,7 +116,7 @@ export default function GrowthChart({ years, currency }: { years: YearPoint[]; c
           <h3 className="text-lg sm:text-xl font-bold tracking-tight text-stone-800">Balance Growth</h3>
 
           {/* Legend — line keys, not boxes */}
-          <div className="flex items-center gap-4 text-xs sm:text-sm font-semibold text-stone-500">
+          <div className="flex items-center gap-4 text-xs sm:text-sm font-semibold text-[#4A4F57]">
             <span className="inline-flex items-center gap-2">
               <span className="inline-block h-[2px] w-4 rounded-full" style={{ backgroundColor: BALANCE_COLOR }} />
               Balance
@@ -248,16 +248,16 @@ export default function GrowthChart({ years, currency }: { years: YearPoint[]; c
                 transform: tooltipAlign === "left" ? "translateX(0%)" : tooltipAlign === "right" ? "translateX(-100%)" : "translateX(-50%)",
               }}
             >
-              <div className="text-xs font-semibold text-stone-400">Year {hovered.year}</div>
+              <div className="text-xs font-semibold text-[#4A4F57]">Year {hovered.year}</div>
               <div className="mt-1.5 flex items-center gap-2 text-sm">
                 <span className="inline-block h-[2px] w-3 rounded-full" style={{ backgroundColor: BALANCE_COLOR }} />
                 <span className="font-bold text-stone-800">{formatCurrency(hovered.endingBalance, currency)}</span>
-                <span className="text-stone-400">Balance</span>
+                <span className="text-[#4A4F57]">Balance</span>
               </div>
               <div className="mt-1 flex items-center gap-2 text-sm">
                 <span className="inline-block h-[2px] w-3 rounded-full" style={{ backgroundColor: CONTRIBUTIONS_COLOR }} />
                 <span className="font-bold text-stone-800">{formatCurrency(hovered.totalInvested, currency)}</span>
-                <span className="text-stone-400">Contributions</span>
+                <span className="text-[#4A4F57]">Contributions</span>
               </div>
             </div>
           )}

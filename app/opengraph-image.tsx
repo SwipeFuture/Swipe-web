@@ -10,7 +10,7 @@ export const contentType = "image/png";
 
 const ACCENTS = [
   { label: "Coding", color: "#22E08A" },
-  { label: "Finance", color: "#FBBF24" },
+  { label: "Finance", color: "#FACC15" },
   { label: "Growth", color: "#FB923C" },
   { label: "AI", color: "#8B5CF6" },
 ];

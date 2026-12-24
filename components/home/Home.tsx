@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Swipey from "./Swipey";
+import Mascot from "./Mascot";
 import LessonDeck from "./LessonDeck";
 import TryIt from "./TryIt";
 import PhoneShot from "./PhoneShot";
@@ -10,7 +10,7 @@ import { TOOL_AREAS } from "@/lib/tools-catalog";
 import index from "@/content/learn/index.json";
 
 // The homepage (redesigned 2026-11-10, rules in Design-Recherche/2026-11-10/DESIGN-REGELN.md).
-// Clean white with the four app colours at full strength, Swipey as the only illustration, one
+// Clean white with the four app colours, the app's own mascots as the only illustration, one
 // typeface (Archivo, wide + heavy for headlines), chunky press-able buttons, and the real product
 // (a swipeable lesson deck, answerable quizzes) instead of gradients, glass or emoji cards.
 // Section ids #home, #why-us and #learning-paths are linked from the navbar and must stay.
@@ -19,10 +19,10 @@ const INK = "#121212";
 const MUTED = "#5c5c58";
 
 const AREAS = [
-  { app: "coding", name: "Coding", short: "Coding", bright: "#22E08A", dark: "#127D4D", tint: "#E7FAF0", page: "/coding", blurb: "From your first print() to shipping a real website." },
-  { app: "finance", name: "Finance", short: "Finance", bright: "#FBBF24", dark: "#B45309", tint: "#FEF5DA", page: "/finance", blurb: "Budgets, investing, credit and taxes without the jargon." },
-  { app: "growth", name: "Personal Growth", short: "Growth", bright: "#FB923C", dark: "#C2410C", tint: "#FFEEDF", page: "/personal-growth", blurb: "Habits, focus, sleep and confidence that hold up on bad days." },
-  { app: "ai", name: "AI", short: "AI", bright: "#8B5CF6", dark: "#6D28D9", tint: "#F0EAFE", page: "/ai", blurb: "How AI works, how to prompt it, and how to use it well." },
+  { app: "coding", name: "Coding", short: "Coding", bright: "#22E08A", dark: "#127D4D", tint: "#D3F6E4", page: "/coding", look: "#D3F6E4", mascot: "byte", hello: "Hi, I'm Byte.", about: "I'm a key from a keyboard. I'll sit next to you while you write your first line of code, and I like bugs more than I should.", shots: [["coding-home", "the Python path with Byte"], ["coding-gaps", "a Python task with gaps to fill"]], blurb: "From your first print() to shipping a real website." },
+  { app: "finance", name: "Finance", short: "Finance", bright: "#FACC15", dark: "#8F6E00", tint: "#FFF0B8", page: "/finance", look: "#FFF0B8", mascot: "coco", hello: "Hi, I'm Coco.", about: "I'm a hamster, so saving comes naturally. I'll show you what money does while you're busy with other things.", shots: [["finance-home", "the Money Basics path with Coco"], ["finance-order", "a task about a bear market, put in order"]], blurb: "Budgets, investing, credit and taxes without the jargon." },
+  { app: "growth", name: "Personal Growth", short: "Growth", bright: "#FB923C", dark: "#C2410C", tint: "#FFE1C8", page: "/personal-growth", look: "#FFE1C8", mascot: "scout", hello: "Hi, I'm Scout.", about: "I always carry a map. We'll look for small steps that still work on a bad day, one at a time.", shots: [["growth-home", "the Sleep path with Scout"], ["growth-swipe", "a swipe task about willpower"]], blurb: "Habits, focus, sleep and confidence that hold up on bad days." },
+  { app: "ai", name: "AI", short: "AI", bright: "#8B5CF6", dark: "#6D28D9", tint: "#E6DDFF", page: "/ai", look: "#E6DDFF", mascot: "lumi", hello: "Hi, I'm Lumi.", about: "I'm a drop full of connections. I'll show you what happens inside an AI, and when you shouldn't believe it.", shots: [["ai-home", "the Prompt Engineering path with Lumi"], ["ai-pick", "a question about a spam filter"]], blurb: "How AI works, how to prompt it, and how to use it well." },
 ] as const;
 
 type Entry = { app: string; track: string; slug: string; lessons: number };
@@ -43,13 +43,13 @@ const AREA_BY_APP: Record<string, (typeof AREAS)[number]> = Object.fromEntries(A
 
 const wide = { fontStretch: "125%" } as const;
 
-// Chunky buttons: a solid face with a darker "edge" underneath that disappears when pressed.
-function PressLink({ href, children, face, edge, text = "#fff", className = "" }: { href: string; children: React.ReactNode; face: string; edge: string; text?: string; className?: string }) {
+// Flat buttons, one colour, no edge.
+function PressLink({ href, children, face, text = "#fff", className = "" }: { href: string; children: React.ReactNode; face: string; text?: string; className?: string }) {
   return (
     <Link
       href={href}
-      className={`${styles.press} inline-block rounded-2xl px-7 py-4 text-[17px] font-bold active:shadow-none ${className}`}
-      style={{ background: face, color: text, boxShadow: `0 4px 0 ${edge}` }}
+      className={`${styles.press} inline-block rounded-xl px-7 py-4 text-[17px] font-bold ${className}`}
+      style={{ background: face, color: text }}
     >
       {children}
     </Link>
@@ -79,7 +79,7 @@ function Hero() {
         <div>
           <p className="inline-flex flex-wrap gap-2 text-[14px] font-semibold">
             {["Free", "No account", "5 minutes a lesson"].map((t) => (
-              <span key={t} className="rounded-lg bg-[#E6F0FF] px-2.5 py-1 text-[#0057C2]">{t}</span>
+              <span key={t} className="rounded-lg bg-[#D9E8FF] px-2.5 py-1 text-[#0057C2]">{t}</span>
             ))}
           </p>
           <h1 className="mt-6 text-left text-[38px] font-extrabold leading-[0.98] tracking-[-0.025em] min-[400px]:text-[42px] sm:text-[66px] lg:text-[78px]" style={wide}>
@@ -91,7 +91,7 @@ function Hero() {
           </h1>
           <p className="mt-7 max-w-xl text-lg leading-8 text-[#3a3a38] sm:text-xl sm:leading-9">
             {TOTAL} free lessons on Python, investing, sleep, prompt writing and more. Read one short card, try it yourself, then
-            check what you remember. Right here in your browser.
+            check what you remember. Right here in your browser, and soon in the new iPhone app.
           </p>
           <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
             <Link href="/learn" className="inline-block rounded-xl bg-[#121212] px-7 py-4 text-[17px] font-bold text-white transition-colors hover:bg-[#2a2a2a]">Start a free lesson</Link>
@@ -99,14 +99,11 @@ function Hero() {
           </div>
         </div>
 
-        <div className="relative mx-auto w-full max-w-[320px] sm:max-w-[400px] lg:mr-6">
-          {/* one Swipey next to the deck, nothing else around it */}
-          <div className="pointer-events-none absolute -right-4 -top-12 z-10 w-12 sm:-right-10 sm:w-16">
-            <Swipey accent="#0072FE" accentLight="#B8D4FF" />
-          </div>
-          <div className="relative z-[5]">
-            <LessonDeck />
-          </div>
+        {/* the real app, with Swipey standing beside the phones (mascots never cover a screen) */}
+        <div className="mx-auto flex w-full max-w-[380px] items-end sm:max-w-[520px]">
+          <Mascot eager name="swipey" className="pointer-events-none w-[20%] flex-none" />
+          <PhoneShot eager src="/app-screens/v2/coding-home.webp" alt="SwipeFuture app: the Python path in the Coding area" className="ml-[2%] w-[38%] flex-none" />
+          <PhoneShot eager src="/app-screens/v2/finance-swipe.webp" alt="SwipeFuture app: a swipe task in the Finance area" className="mb-10 ml-[3%] w-[37%] flex-none" />
         </div>
       </div>
     </section>
@@ -154,32 +151,44 @@ function Areas() {
           </Link>
         </div>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2">
-          {AREAS.map((a) => {
+        <div className="mt-12 grid gap-6">
+          {AREAS.map((a, i) => {
             const tracks = tracksOf(a.app);
+            const flip = i % 2 === 1;
             return (
-              <div
+              <article
                 key={a.app}
-                className={`${styles.tile} relative flex flex-col overflow-hidden rounded-[28px] p-7 transition-transform duration-300 hover:-translate-y-1 sm:p-9`}
-                style={{ background: a.bright, boxShadow: `0 6px 0 ${a.dark}` }}
+                aria-labelledby={`area-${a.app}`}
+                className="grid overflow-hidden rounded-[32px] lg:grid-cols-2"
+                style={{ background: a.look }}
               >
-                <div className="relative z-10 flex max-w-[68%] flex-1 flex-col">
-                  <p className="text-[15px] font-bold text-[#121212]/70">{appLessons(a.app)} free lessons · {tracks.length} tracks</p>
-                  <h3 className="mt-2 text-[36px] font-extrabold leading-none tracking-[-0.025em] sm:text-[44px]" style={wide}>{a.name}</h3>
-                  <p className="mt-4 text-[16px] font-medium leading-7 text-[#121212]/85">{a.blurb}</p>
-                  <p className="mt-5 text-[14px] leading-6 text-[#121212]/70">{tracks.map((t) => t.track).join(" · ")}</p>
-                  {/* pinned to the bottom so the buttons line up in every tile */}
-                  <div className="mt-auto flex flex-col items-start pt-7">
-                    <div className="inline-flex flex-col items-center gap-3">
-                    <PressLink href={learnAppUrl(a.app)} face={INK} edge="#000" className="px-5 py-3 text-[15px]">Start {a.short}</PressLink>
-                    {/* centred under the button */}
-                    <Link href={a.page} className="text-[15px] font-bold underline decoration-2 underline-offset-[5px]">What you&apos;ll learn</Link>
+                <div className={`p-7 sm:p-10 lg:py-14 ${flip ? "lg:order-2 lg:pl-4 lg:pr-12" : "lg:pl-12 lg:pr-4"}`}>
+                  {/* the area's mascot introduces itself, as plain text next to it */}
+                  <div className="flex items-center gap-4 sm:gap-6">
+                    <Mascot name={a.mascot} className="w-24 flex-none sm:w-32" />
+                    <div>
+                      <p className="text-[22px] font-extrabold leading-tight sm:text-[26px]" style={wide}>{a.hello}</p>
+                      <p className="mt-1.5 text-[15px] leading-6 text-[#121212]/80 sm:text-[16px] sm:leading-7">{a.about}</p>
                     </div>
                   </div>
+                  <h3 id={`area-${a.app}`} className="mt-8 text-[36px] font-extrabold leading-none tracking-[-0.025em] sm:text-[48px]" style={wide}>{a.name}</h3>
+                  <p className="mt-4 max-w-md text-[17px] font-medium leading-7">{a.blurb}</p>
+                  <p className="mt-4 text-[14px] leading-6 text-[#121212]/75">{tracks.map((t) => t.track).join(" · ")}</p>
+                  <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+                    <PressLink href={learnAppUrl(a.app)} face={INK} className="px-5 py-3 text-[15px]">Start {a.short}</PressLink>
+                    <Link href={a.page} className="text-[15px] font-bold underline decoration-2 underline-offset-[5px]">What you&apos;ll learn</Link>
+                  </div>
+                  <p className="mt-6 text-[14px] font-bold" style={{ color: a.dark }}>{appLessons(a.app)} free lessons, {tracks.length} tracks</p>
                 </div>
-                {/* sized from the tile width so it never reaches the text column (max 68%) */}
-                <Swipey accent={a.dark} accentLight="#ffffff" className={`${styles.wave} pointer-events-none absolute -bottom-4 -right-2 w-[24%] max-w-[170px]`} />
-              </div>
+                {/* two real screens, cut off by the bottom edge */}
+                <div className={`relative h-[330px] sm:h-[460px] lg:h-auto lg:min-h-[540px] ${flip ? "lg:order-1" : ""}`}>
+                  <div className="absolute left-1/2 top-2 flex w-[340px] -translate-x-1/2 items-start gap-4 sm:w-[480px] sm:gap-6 lg:top-14 lg:w-[88%]">
+                    {a.shots.map(([file, what], k) => (
+                      <PhoneShot key={file} src={`/app-screens/v2/${file}.webp`} alt={`SwipeFuture app, ${a.name}: ${what}`} className={`w-1/2 ${k ? "mt-12 sm:mt-16" : ""}`} />
+                    ))}
+                  </div>
+                </div>
+              </article>
             );
           })}
         </div>
@@ -192,14 +201,21 @@ function Areas() {
 
 function HowItWorks() {
   return (
-    <section id="why-us" className="scroll-mt-24 bg-[#F6F6F4] px-6 py-20 sm:px-10 lg:py-28">
+    <section id="why-us" className="scroll-mt-24 overflow-x-clip bg-[#F6F6F4] px-6 py-20 sm:px-10 lg:py-28">
       <div className="mx-auto max-w-6xl">
+        <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.4fr]">
+        <div>
         <h2 className="max-w-3xl text-[36px] font-extrabold leading-[1] tracking-[-0.025em] sm:text-[52px]" style={wide}>
           No videos. No hour-long courses. One idea per lesson.
         </h2>
         <p className="mt-6 max-w-2xl text-lg leading-8 text-[#3a3a38]">
-          Every lesson works the same way, so you can do one on the bus and still remember it the next day. Try step 2 right here.
+          Every lesson works the same way, so you can do one on the bus and still remember it the next day. These are real cards from the free lessons, swipe through them.
         </p>
+        </div>
+        <div className="mx-auto w-full max-w-[290px] pr-6 sm:max-w-[360px] lg:order-first">
+          <LessonDeck />
+        </div>
+        </div>
 
         <ol className="mt-14 grid gap-6 lg:grid-cols-3">
           <Step n="1" color={AREAS[1]} title="Read a short card" text="A few sentences and a real example. The important words are marked, nothing else.">
@@ -219,7 +235,7 @@ function HowItWorks() {
             <div className="mt-3 flex gap-1.5">
               {[0, 1, 2].map((i) => <span key={i} className="h-2.5 flex-1 rounded-full bg-[#8B5CF6]" />)}
             </div>
-            <p className="mt-3 inline-block rounded-lg bg-[#F0EAFE] px-2.5 py-1 text-[14px] font-bold text-[#6D28D9]">Level 3 unlocked</p>
+            <p className="mt-3 inline-block rounded-lg bg-[#E6DDFF] px-2.5 py-1 text-[14px] font-bold text-[#6D28D9]">Level 3 unlocked</p>
           </Step>
         </ol>
       </div>
@@ -252,7 +268,7 @@ function Tools() {
             Put in your own pay, savings or bedtime and see what it means. Nothing is saved, nothing to sign up for.
           </p>
           <div className="mt-8">
-            <PressLink href="/tools" face={INK} edge="#000" className="px-6 py-3.5 text-[16px]">See all {TOOL_COUNT} tools</PressLink>
+            <PressLink href="/tools" face={INK} className="px-6 py-3.5 text-[16px]">See all {TOOL_COUNT} tools</PressLink>
           </div>
         </div>
         <ul className="grid gap-3">
@@ -262,7 +278,7 @@ function Tools() {
               <li key={t.href}>
                 <Link
                   href={t.href}
-                  className="group flex items-center gap-5 rounded-[20px] border-2 border-[#ececea] bg-white px-5 py-4 shadow-[0_4px_0_#ececea] transition-transform hover:-translate-y-0.5"
+                  className="group flex items-center gap-5 rounded-[20px] bg-white px-5 py-4 transition-transform"
                 >
                   <span className="grid h-11 w-11 flex-none place-items-center rounded-xl text-[13px] font-extrabold" style={{ background: a.tint, color: a.dark }}>
                     {a.short.slice(0, 2).toUpperCase()}
@@ -286,7 +302,7 @@ function Tools() {
 
 const APP_LIST = [
   { slug: "coding", name: "Coding", color: "#22E08A", what: "Python, JavaScript, HTML and 7 more, from zero to real projects." },
-  { slug: "finance", name: "Finance", color: "#FBBF24", what: "Budgeting, investing, credit, taxes and retirement." },
+  { slug: "finance", name: "Finance", color: "#FACC15", what: "Budgeting, investing, credit, taxes and retirement." },
   { slug: "growth", name: "Personal Growth", color: "#FB923C", what: "Habits, focus, sleep, mindset and relationships." },
   { slug: "ai", name: "AI", color: "#8B5CF6", what: "How AI works, prompting, agents and building with AI." },
 ] as const;
@@ -317,19 +333,16 @@ function Apps() {
               ))}
             </ul>
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
-              <PressLink href="/apps" face="#fff" edge="#9c9c98" text={INK} className="px-6 py-3.5 text-[16px]">Meet the app</PressLink>
-              <span className="text-[15px] text-white/60">One app, one account, four areas</span>
+              <PressLink href="/apps" face="#fff" text={INK} className="px-6 py-3.5 text-[16px]">Meet the app</PressLink>
+              <Link href="/apps#film" className="text-[16px] font-bold underline decoration-2 underline-offset-[6px]">Watch the film (35 s)</Link>
             </div>
           </div>
 
-          {/* real screens from the Coding area */}
-          <div className="relative mx-auto flex w-full max-w-[520px] items-end justify-center gap-3 sm:gap-4 lg:-mb-16">
-            <div className="w-[31%] -rotate-6"><div className={styles.floatSlow}><PhoneShot src="/app-screens/coding/01.webp" alt="SwipeFuture app, Coding area: the JavaScript learning path" /></div></div>
-            <div className="w-[36%] -translate-y-8"><div className={styles.float}><PhoneShot src="/app-screens/coding/02.webp" alt="SwipeFuture app, Coding area: a lesson about elif and else" /></div></div>
-            <div className="w-[31%] rotate-6"><div className={styles.floatFast}><PhoneShot src="/app-screens/coding/04.webp" alt="SwipeFuture app, Coding area: a chapter quiz question" /></div></div>
-            <div className="pointer-events-none absolute -left-2 top-0 w-14 sm:-left-8 sm:w-20">
-              <Swipey body="#ffffff" face={INK} accent="#0072FE" accentLight="#ffffff" />
-            </div>
+          {/* the finish page in front, statistics and Miso the advisor beside it */}
+          <div className="relative mx-auto flex w-full max-w-[540px] items-end justify-center gap-3 sm:gap-4 lg:-mb-16">
+            <div className="w-[31%] -rotate-6"><div className={styles.floatSlow}><PhoneShot src="/app-screens/v2/app-stats.webp" alt="SwipeFuture app: statistics with level, streak and XP" /></div></div>
+            <div className="w-[37%] -translate-y-8"><div className={styles.float}><PhoneShot src="/app-screens/v2/coding-done.webp" alt="SwipeFuture app: lesson complete, the mascots celebrate" /></div></div>
+            <div className="w-[31%] rotate-6"><div className={styles.floatFast}><PhoneShot src="/app-screens/v2/app-advisor.webp" alt="SwipeFuture app: Miso, the learning advisor" /></div></div>
           </div>
         </div>
         <div className="h-14 lg:h-0" />
@@ -349,7 +362,7 @@ function Note() {
     <section className="px-6 py-20 sm:px-10 lg:py-28">
       <figure className="mx-auto flex max-w-4xl flex-col gap-8 sm:flex-row sm:items-start">
         <div className="w-20 flex-none sm:w-24">
-          <Swipey accent="#0072FE" accentLight="#B8D4FF" />
+          <Mascot name="swipey" />
         </div>
         <div>
           <blockquote className="text-[24px] font-bold leading-[1.4] tracking-[-0.01em] sm:text-[30px]">

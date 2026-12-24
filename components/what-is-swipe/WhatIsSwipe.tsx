@@ -243,7 +243,7 @@ const textRef = useRef<HTMLDivElement | null>(null);
 
             <h2 className="mt-6 sm:mt-8 text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight leading-tight text-stone-800">
               What is{" "}
-              <span className="" style={{ color: "#B45309" }}>
+              <span className="" style={{ color: "#8F6E00" }}>
                 SwipeFuture?
               </span>
             </h2>

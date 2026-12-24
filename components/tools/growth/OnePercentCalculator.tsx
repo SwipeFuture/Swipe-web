@@ -43,13 +43,13 @@ export default function OnePercentCalculator() {
       <Card>
         <div className="space-y-6">
           <div>
-            <span className="text-xs font-semibold text-stone-600 sm:text-sm">Improvement per day</span>
+            <span className="text-xs font-semibold text-[#4A4F57] sm:text-sm">Improvement per day</span>
             <div className="mt-2">
               <Chips theme="growth" options={PCTS} value={pct} onChange={setPct} format={(v) => `${v}%`} />
             </div>
           </div>
           <div>
-            <span className="text-xs font-semibold text-stone-600 sm:text-sm">For how long</span>
+            <span className="text-xs font-semibold text-[#4A4F57] sm:text-sm">For how long</span>
             <div className="mt-2">
               <Chips theme="growth" options={DAYS} value={days} onChange={setDays} format={(v) => (v === 365 ? "1 year" : v === 730 ? "2 years" : `${v} days`)} />
             </div>

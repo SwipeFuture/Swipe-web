@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import PhoneShot from "@/components/home/PhoneShot";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import LearnBanner from "@/components/learn/LearnBanner";
 import FloatingLearn from "@/components/learn/FloatingLearn";
@@ -16,7 +17,7 @@ import { learnTrackUrl, trackLessons } from "@/lib/learn-links";
 
 const NAME = "C#";
 const TAGLINE = "Microsoft's powerhouse language.";
-const LOGO = "/c-sharp-logo-green.png";
+const LOGO = "/app-screens/v2/lang-csharp.webp";
 const SUMMARY =
   "Learn the language behind Microsoft technologies and the Unity game engine. C# is a modern, object-oriented language used for desktop applications, web development, cloud services and game development.";
 
@@ -77,7 +78,7 @@ function renderInline(text: string): ReactNode[] {
       }
       if (part.length > 1 && part.startsWith("*") && part.endsWith("*")) {
         return (
-          <em key={i} className="italic text-gray-600">
+          <em key={i} className="italic text-[#4A4F57]">
             {part.slice(1, -1)}
           </em>
         );
@@ -97,7 +98,7 @@ function renderProse(raw: string): ReactNode[] {
   const flushParagraph = () => {
     if (paragraph.length === 0) return;
     blocks.push(
-      <p key={blocks.length} className="text-sm sm:text-base leading-6 sm:leading-7 text-gray-500">
+      <p key={blocks.length} className="text-sm sm:text-base leading-6 sm:leading-7 text-[#4A4F57]">
         {renderInline(paragraph.join(" "))}
       </p>
     );
@@ -109,7 +110,7 @@ function renderProse(raw: string): ReactNode[] {
     blocks.push(
       <ul
         key={blocks.length}
-        className="list-disc pl-5 space-y-1.5 text-sm sm:text-base leading-6 sm:leading-7 text-gray-500"
+        className="list-disc pl-5 space-y-1.5 text-sm sm:text-base leading-6 sm:leading-7 text-[#4A4F57]"
       >
         {list.map((item, i) => (
           <li key={i}>{renderInline(item)}</li>
@@ -132,7 +133,7 @@ function renderProse(raw: string): ReactNode[] {
       blocks.push(
         <div
           key={blocks.length}
-          className="h-px w-full bg-white "
+          className="h-px w-full bg-transparent "
         />
       );
       continue;
@@ -143,7 +144,7 @@ function renderProse(raw: string): ReactNode[] {
       flushParagraph();
       flushList();
       blocks.push(
-        <h4 key={blocks.length} className="text-base sm:text-lg font-bold tracking-tight text-green-900">
+        <h4 key={blocks.length} className="text-base sm:text-lg font-bold tracking-tight text-[#127D4D]">
           {renderInline(heading[1])}
         </h4>
       );
@@ -187,7 +188,7 @@ function renderBlocks(blocks: ContentBlock[]): ReactNode {
       {blocks.map((block, bi) => (
         <div key={bi}>
           {block.heading && (
-            <h3 className="text-base sm:text-lg font-bold tracking-tight text-green-900 mb-3">
+            <h3 className="text-base sm:text-lg font-bold tracking-tight text-[#127D4D] mb-3">
               {block.heading}
             </h3>
           )}
@@ -195,7 +196,7 @@ function renderBlocks(blocks: ContentBlock[]): ReactNode {
             {block.parts.map((part, pi) => {
               if (part.type === "p") {
                 return (
-                  <p key={pi} className="text-sm sm:text-base leading-6 sm:leading-7 text-gray-500">
+                  <p key={pi} className="text-sm sm:text-base leading-6 sm:leading-7 text-[#4A4F57]">
                     {part.text}
                   </p>
                 );
@@ -204,7 +205,7 @@ function renderBlocks(blocks: ContentBlock[]): ReactNode {
                 return (
                   <ul
                     key={pi}
-                    className="list-disc pl-5 space-y-1.5 text-sm sm:text-base leading-6 sm:leading-7 text-gray-500"
+                    className="list-disc pl-5 space-y-1.5 text-sm sm:text-base leading-6 sm:leading-7 text-[#4A4F57]"
                   >
                     {part.items.map((item, ii) => (
                       <li key={ii}>{item}</li>
@@ -215,7 +216,7 @@ function renderBlocks(blocks: ContentBlock[]): ReactNode {
               return (
                 <pre
                   key={pi}
-                  className="rounded-2xl bg-green-950 text-green-100 text-xs sm:text-sm leading-6 p-4 sm:p-5 overflow-x-auto shadow-lg"
+                  className="rounded-2xl bg-green-950 text-[#127D4D] text-xs sm:text-sm leading-6 p-4 sm:p-5 overflow-x-auto"
                 >
                   <code>{part.code}</code>
                 </pre>
@@ -466,9 +467,9 @@ type RoadmapLevel = {
 };
 
 const ROADMAP_COLORS: Record<RoadmapColor, { dot: string; border: string; text: string }> = {
-  green: { dot: "bg-green-500", border: "border-green-300", text: "text-green-700" },
-  yellow: { dot: "bg-yellow-500", border: "border-yellow-300", text: "text-yellow-700" },
-  orange: { dot: "bg-orange-500", border: "border-orange-300", text: "text-orange-700" },
+  green: { dot: "bg-[#D3F6E4]", border: "border-[#B9F5D6]", text: "text-[#127D4D]" },
+  yellow: { dot: "bg-[#D3F6E4]", border: "border-[#B9F5D6]", text: "text-[#127D4D]" },
+  orange: { dot: "bg-[#D3F6E4]", border: "border-[#B9F5D6]", text: "text-[#127D4D]" },
   red: { dot: "bg-red-500", border: "border-red-300", text: "text-red-700" },
 };
 
@@ -740,7 +741,7 @@ function DetailSection({
   return (
     <div id={id} className="relative scroll-mt-36">
       <div className="flex items-start gap-5 sm:gap-6">
-        <span className="hidden sm:flex shrink-0 items-center justify-center w-12 h-12 lg:w-14 lg:h-14 rounded-2xl border border-green-200 bg-green-50 text-green-800 font-black text-base lg:text-lg">
+        <span className="hidden sm:flex shrink-0 items-center justify-center w-12 h-12 lg:w-14 lg:h-14 rounded-2xl bg-white text-[#127D4D] font-black text-base lg:text-lg">
           {String(index).padStart(2, "0")}
         </span>
         <div className="flex-1 min-w-0">
@@ -801,7 +802,7 @@ export default function CSharp() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-white py-24 sm:py-32 lg:py-40 scroll-mt-24"
+      className="relative overflow-hidden bg-[#D3F6E4] py-24 sm:py-32 lg:py-40 scroll-mt-24"
     >
 
       {/* ================= Background — identical language to the Coding page ================= */}
@@ -877,7 +878,7 @@ export default function CSharp() {
 
           <div className="text-left order-2 lg:order-1">
 
-            <span className="relative inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#E7FAF0", color: "#127D4D" }}>
+            <span className="relative inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#fff", color: "#127D4D" }}>
               
               <span className="relative">Coding · Programming Language</span>
             </span>
@@ -888,11 +889,11 @@ export default function CSharp() {
               </span>
             </h1>
 
-            <p className="mt-4 text-base sm:text-lg font-medium text-green-800">
+            <p className="mt-4 text-base sm:text-lg font-medium text-[#127D4D]">
               {TAGLINE}
             </p>
 
-            <p className="mt-6 text-sm sm:text-base leading-6 sm:leading-7 text-gray-500 max-w-xl">
+            <p className="mt-6 text-sm sm:text-base leading-6 sm:leading-7 text-[#4A4F57] max-w-xl">
               {SUMMARY}
             </p>
 
@@ -902,11 +903,7 @@ export default function CSharp() {
 
             
 
-            <img
-              src={LOGO}
-              alt={`${NAME} logo`}
-              className="relative w-[220px] sm:w-[300px] lg:w-[380px] aspect-square rounded-[32px] sm:rounded-[40px] object-cover transition-transform duration-700 hover:rotate-2 hover:scale-[1.03] rotate-[-2deg]"
-            />
+            <PhoneShot eager src={LOGO} alt={`A ${NAME} lesson in the SwipeFuture app`} className="w-[200px] sm:w-[240px] lg:w-[290px]" />
 
           </div>
 
@@ -927,12 +924,12 @@ export default function CSharp() {
         <FloatingLearn href={learnTrackUrl("coding", "csharp") ?? "/learn#coding"} label={`Learn ${NAME} free`} />
 
         {/* Divider */}
-        <div className="mt-16 sm:mt-24 lg:mt-28 h-px w-full bg-white " />
+        <div className="mt-16 sm:mt-24 lg:mt-28 h-px w-full bg-transparent " />
 
         {/* ============ Table of Contents ============ */}
 
         <div className="sticky top-20 sm:top-24 z-30 mt-10 sm:mt-14 flex justify-center">
-          <nav className="w-full max-w-4xl overflow-x-auto rounded-2xl border-2 border-[#ececea] bg-white px-2 py-2">
+          <nav className="w-full max-w-4xl overflow-x-auto rounded-2xl bg-white px-2 py-2">
             <div className="flex items-center justify-center gap-1 sm:gap-1.5 min-w-max mx-auto">
               {SECTIONS.map((section) => (
                 <a
@@ -955,7 +952,7 @@ export default function CSharp() {
           {SECTIONS.map((section, i) => (
             <div key={section.id}>
               {i > 0 && (
-                <div className="mb-20 sm:mb-24 h-px w-full bg-white " />
+                <div className="mb-20 sm:mb-24 h-px w-full bg-transparent " />
               )}
 
               <DetailSection
@@ -980,7 +977,7 @@ export default function CSharp() {
                       { label: "Used By", value: "Microsoft, Stack Overflow, Unity Technologies, Accenture, Siemens, Dell" },
                     ].map((fact) => (
                       <div key={fact.label}>
-                        <div className="text-xs font-semibold  text-green-700">
+                        <div className="text-xs font-semibold  text-[#127D4D]">
                           {fact.label}
                         </div>
                         <div className="mt-1.5 text-sm sm:text-base text-gray-700">
@@ -1004,32 +1001,32 @@ export default function CSharp() {
                           <h3 className="mt-1.5 text-lg sm:text-xl font-bold tracking-tight text-black">
                             {lvl.title}
                           </h3>
-                          <p className="mt-2 text-sm sm:text-base text-gray-500">
+                          <p className="mt-2 text-sm sm:text-base text-[#4A4F57]">
                             <span className="font-semibold text-gray-700">Goal:</span> {lvl.goal}
                           </p>
                           <div className="mt-3 flex flex-wrap gap-1.5">
                             {lvl.learn.map((topic) => (
                               <span
                                 key={topic}
-                                className="inline-flex items-center rounded-lg px-2.5 py-1 text-[13px] font-semibold" style={{ background: "#E7FAF0", color: "#127D4D" }}
+                                className="inline-flex items-center rounded-lg px-2.5 py-1 text-[13px] font-semibold" style={{ background: "#fff", color: "#127D4D" }}
                               >
                                 {topic}
                               </span>
                             ))}
                           </div>
                           {lvl.project && (
-                            <p className="mt-3 text-sm sm:text-base text-gray-500">
-                              <span className="font-semibold text-green-800">Mini Project:</span> {lvl.project}
+                            <p className="mt-3 text-sm sm:text-base text-[#4A4F57]">
+                              <span className="font-semibold text-[#127D4D]">Mini Project:</span> {lvl.project}
                             </p>
                           )}
                           {lvl.finalProjects && (
                             <div className="mt-4">
-                              <span className="text-sm font-semibold text-green-800">Final Projects</span>
+                              <span className="text-sm font-semibold text-[#127D4D]">Final Projects</span>
                               <div className="mt-2 flex flex-wrap gap-1.5">
                                 {lvl.finalProjects.map((p) => (
                                   <span
                                     key={p}
-                                    className="inline-flex items-center rounded-lg px-2.5 py-1 text-[13px] font-semibold" style={{ background: "#E7FAF0", color: "#127D4D" }}
+                                    className="inline-flex items-center rounded-lg px-2.5 py-1 text-[13px] font-semibold" style={{ background: "#fff", color: "#127D4D" }}
                                   >
                                     {p}
                                   </span>
@@ -1059,7 +1056,7 @@ export default function CSharp() {
                 ) : section.id === "resources" ? (
                   <div className="max-w-2xl space-y-4">{renderProse(RESOURCES)}</div>
                 ) : (
-                  <p className="text-sm sm:text-base italic leading-6 sm:leading-7 text-gray-400 max-w-2xl">
+                  <p className="text-sm sm:text-base italic leading-6 sm:leading-7 text-[#4A4F57] max-w-2xl">
                     {PLACEHOLDER}
                   </p>
                 )}

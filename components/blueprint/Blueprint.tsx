@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Swipey from "@/components/home/Swipey";
+import Mascot, { type MascotName } from "@/components/home/Mascot";
 
 // The /blueprint page (2026-11-10 design): one roadmap per area, as a plain numbered list in the
 // app colour. The old version was mostly slogans ("Build skills. Build confidence…", "There is no
@@ -11,6 +11,7 @@ type Area = {
   title: string;
   href: string;
   bright: string;
+  mascot: MascotName;
   dark: string;
   tint: string;
   light: string;
@@ -24,8 +25,9 @@ const AREAS: Area[] = [
     title: "Coding",
     href: "/coding",
     bright: "#22E08A",
+    mascot: "byte",
     dark: "#127D4D",
-    tint: "#E7FAF0",
+    tint: "#D3F6E4",
     light: "#B9F5D6",
     intro: "From a first web page to a project other people can use. Employers often look at what you built, so every step ends in something you can show.",
     steps: [
@@ -43,8 +45,9 @@ const AREAS: Area[] = [
     title: "AI",
     href: "/ai",
     bright: "#8B5CF6",
+    mascot: "lumi",
     dark: "#6D28D9",
-    tint: "#F0EAFE",
+    tint: "#E6DDFF",
     light: "#D6C8FB",
     intro: "Understand what AI tools actually do, use them well, and then build small things with them yourself.",
     steps: [
@@ -59,10 +62,11 @@ const AREAS: Area[] = [
     id: "blueprint-finance",
     title: "Finance",
     href: "/finance",
-    bright: "#FBBF24",
-    dark: "#B45309",
-    tint: "#FEF5DA",
-    light: "#FDE9A8",
+    bright: "#FACC15",
+    mascot: "coco",
+    dark: "#8F6E00",
+    tint: "#FFF0B8",
+    light: "#FBE58A",
     intro: "How money works over many years, with real numbers. Educational, not financial advice.",
     steps: [
       { name: "Budgeting", what: "Know where your money goes each month." },
@@ -77,8 +81,9 @@ const AREAS: Area[] = [
     title: "Personal Growth",
     href: "/personal-growth",
     bright: "#FB923C",
+    mascot: "scout",
     dark: "#C2410C",
-    tint: "#FFEEDF",
+    tint: "#FFE1C8",
     light: "#FED2AE",
     intro: "The habits that make the other three easier: learning regularly, focusing, sleeping enough. Educational, not medical advice.",
     steps: [
@@ -96,7 +101,7 @@ export default function Blueprint() {
     <main className="bg-white px-6 pb-16 pt-28 text-[#121212] sm:px-10 sm:pt-36">
       <div className="mx-auto max-w-6xl">
         <div className="max-w-3xl">
-          <span className="inline-flex rounded-lg bg-[#E6F0FF] px-2.5 py-1 text-[14px] font-bold text-[#0057C2]">Roadmap</span>
+          <span className="inline-flex rounded-lg bg-[#D9E8FF] px-2.5 py-1 text-[14px] font-bold text-[#0057C2]">Roadmap</span>
           <h1 className="mt-5 text-[40px] font-extrabold leading-[1] tracking-[-0.025em] sm:text-[60px]">The Blueprint</h1>
           <p className="mt-6 text-[19px] leading-8 text-[#3a3a38]">
             One roadmap for each of the four SwipeFuture areas: what to learn, in which order, and what each step is for. Pick one area
@@ -104,7 +109,7 @@ export default function Blueprint() {
           </p>
           <nav aria-label="Areas" className="mt-8 flex flex-wrap gap-2.5">
             {AREAS.map((a) => (
-              <a key={a.id} href={`#${a.id}`} className="rounded-xl px-4 py-2.5 text-[15px] font-bold transition-transform hover:-translate-y-0.5" style={{ background: a.tint, color: a.dark }}>
+              <a key={a.id} href={`#${a.id}`} className="rounded-xl px-4 py-2.5 text-[15px] font-bold transition-transform" style={{ background: a.tint, color: a.dark }}>
                 {a.title}
               </a>
             ))}
@@ -121,7 +126,7 @@ export default function Blueprint() {
                   <Link href={a.href} className="mt-6 inline-block text-[16px] font-bold underline decoration-2 underline-offset-[6px]" style={{ textDecorationColor: a.bright }}>
                     See the {a.title} lessons →
                   </Link>
-                  <Swipey accent={a.bright} accentLight={a.light} className="mt-10 hidden w-[120px] lg:block" />
+                  <Mascot name={a.mascot} className="mt-10 hidden w-[170px] lg:block" />
                 </div>
 
                 <ol className="rounded-[24px] p-3 sm:p-4" style={{ background: a.tint }}>
@@ -129,7 +134,7 @@ export default function Blueprint() {
                     <li key={s.name} className="flex gap-4 rounded-2xl px-3 py-3.5 sm:px-4">
                       <span
                         className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white text-[15px] font-extrabold"
-                        style={{ color: a.dark, boxShadow: `0 3px 0 ${a.light}` }}
+                        style={{ color: a.dark }}
                       >
                         {i + 1}
                       </span>

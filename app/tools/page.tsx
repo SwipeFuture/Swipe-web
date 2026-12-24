@@ -34,7 +34,7 @@ export default function ToolsPage() {
 
         <Link
           href="/advisor"
-          className="group mt-12 flex max-w-3xl flex-col items-start gap-2 rounded-[26px] bg-[#E6F0FF] p-7 text-left text-[#121212] transition-transform duration-200 hover:-translate-y-1 sm:p-9" style={{ boxShadow: "0 5px 0 #B8D4FF" }}
+          className="group mt-12 flex max-w-3xl flex-col items-start gap-2 rounded-[26px] bg-[#D9E8FF] p-7 text-left text-[#121212] transition-transform duration-200 sm:p-9"
         >
           <span className="text-[26px] font-extrabold leading-tight sm:text-[32px]">Learning Advisor</span>
           <span className="max-w-lg text-[16px] leading-7 text-[#3a3a38]">Not sure what to learn? Four questions, and you get your personal learning path with free lessons.</span>
@@ -51,7 +51,7 @@ export default function ToolsPage() {
                 </Link>
               </div>
               <div className="mt-5">
-                <ToolCards area={a} />
+                <ToolCards area={a} filled />
               </div>
             </div>
           ))}

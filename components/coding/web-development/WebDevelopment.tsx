@@ -66,7 +66,7 @@ function renderInline(text: string): ReactNode[] {
       }
       if (part.length > 1 && part.startsWith("*") && part.endsWith("*")) {
         return (
-          <em key={i} className="italic text-gray-600">
+          <em key={i} className="italic text-[#4A4F57]">
             {part.slice(1, -1)}
           </em>
         );
@@ -86,7 +86,7 @@ function renderLessonText(raw: string): ReactNode[] {
   const flushParagraph = () => {
     if (paragraph.length === 0) return;
     blocks.push(
-      <p key={blocks.length} className="text-sm sm:text-base leading-6 sm:leading-7 text-gray-500">
+      <p key={blocks.length} className="text-sm sm:text-base leading-6 sm:leading-7 text-[#4A4F57]">
         {renderInline(paragraph.join(" "))}
       </p>
     );
@@ -98,7 +98,7 @@ function renderLessonText(raw: string): ReactNode[] {
     blocks.push(
       <ul
         key={blocks.length}
-        className="list-disc pl-5 space-y-1.5 text-sm sm:text-base leading-6 sm:leading-7 text-gray-500"
+        className="list-disc pl-5 space-y-1.5 text-sm sm:text-base leading-6 sm:leading-7 text-[#4A4F57]"
       >
         {list.map((item, i) => (
           <li key={i}>{renderInline(item)}</li>
@@ -121,7 +121,7 @@ function renderLessonText(raw: string): ReactNode[] {
       blocks.push(
         <div
           key={blocks.length}
-          className="h-px w-full bg-white "
+          className="h-px w-full bg-transparent "
         />
       );
       continue;
@@ -178,7 +178,7 @@ function ChapterCard({
       
 
       <div
-        className={`relative h-full flex flex-col overflow-hidden rounded-[32px] sm:rounded-[36px] border border-[#ececea] bg-white transition-all duration-500 ease-out ${
+        className={`relative h-full flex flex-col overflow-hidden rounded-[32px] sm:rounded-[36px] bg-white transition-all duration-500 ease-out ${
           isOpen ? "" : "hover:-translate-y-1.5"
         }`}
       >
@@ -197,7 +197,7 @@ function ChapterCard({
             <div className="flex items-center gap-4">
 
               <div>
-                <span className="text-xs font-semibold tracking-wide text-green-900">
+                <span className="text-xs font-semibold tracking-wide text-[#127D4D]">
                   Chapter {chapter.number}
                 </span>
                 <h3 className="mt-0.5 text-lg sm:text-xl font-bold tracking-tight text-black">
@@ -208,8 +208,8 @@ function ChapterCard({
             </div>
 
             <span
-              className={`mt-2 shrink-0 flex items-center justify-center w-8 h-8 rounded-full border border-green-300 text-green-800 transition-transform duration-500 ${
-                isOpen ? "rotate-90 bg-green-800 text-white border-green-800" : "group-hover:translate-x-0.5"
+              className={`mt-2 shrink-0 flex items-center justify-center w-8 h-8 rounded-full border border-[#B9F5D6] text-[#127D4D] transition-transform duration-500 ${
+                isOpen ? "rotate-90 bg-[#127D4D] text-white border-[#B9F5D6]" : "group-hover:translate-x-0.5"
               }`}
             >
               →
@@ -217,7 +217,7 @@ function ChapterCard({
 
           </div>
 
-          <p className="relative mt-4 text-sm sm:text-base leading-6 sm:leading-7 text-gray-500 line-clamp-3">
+          <p className="relative mt-4 text-sm sm:text-base leading-6 sm:leading-7 text-[#4A4F57] line-clamp-3">
             {chapter.summary}
           </p>
 
@@ -232,21 +232,21 @@ function ChapterCard({
           <div className="overflow-hidden">
             <div className="relative px-6 sm:px-8 pb-8 pt-2">
 
-              <div className="h-px w-full bg-white mb-6" />
+              <div className="h-px w-full bg-transparent mb-6" />
 
               {chapter.lesson && Object.values(chapter.lesson).some(Boolean) ? (
                 // Real lesson copy — read as a stacked document, one section after another.
                 <div className="max-w-3xl mx-auto divide-y divide-green-100">
                   {LESSON_SECTIONS.map(({ key, label }) => (
                     <div key={key} className="py-6 first:pt-0 last:pb-0">
-                      <h4 className="text-base sm:text-lg font-bold tracking-tight text-green-900">
+                      <h4 className="text-base sm:text-lg font-bold tracking-tight text-[#127D4D]">
                         {label}
                       </h4>
                       <div className="mt-3 space-y-3">
                         {chapter.lesson?.[key] ? (
                           renderLessonText(chapter.lesson[key]!)
                         ) : (
-                          <p className="text-sm italic text-gray-400">[ Lesson content goes here ]</p>
+                          <p className="text-sm italic text-[#4A4F57]">[ Lesson content goes here ]</p>
                         )}
                       </div>
                     </div>
@@ -258,12 +258,12 @@ function ChapterCard({
                   {LESSON_SECTIONS.map(({ key, label }) => (
                     <div
                       key={key}
-                      className="rounded-2xl border border-green-100 bg-green-50/40 p-4 sm:p-5"
+                      className="rounded-2xl bg-[#D3F6E4]/45 p-4 sm:p-5"
                     >
-                      <h4 className="text-sm font-bold tracking-tight text-green-900">
+                      <h4 className="text-sm font-bold tracking-tight text-[#127D4D]">
                         {label}
                       </h4>
-                      <p className="mt-1.5 text-sm italic text-gray-400">
+                      <p className="mt-1.5 text-sm italic text-[#4A4F57]">
                         [ Lesson content goes here ]
                       </p>
                     </div>
@@ -338,7 +338,7 @@ export default function WebDevelopment() {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden bg-white py-24 sm:py-32 lg:py-40 scroll-mt-24"
+      className="relative overflow-hidden bg-[#D3F6E4] py-24 sm:py-32 lg:py-40 scroll-mt-24"
     >
 
       {/* ================= Background — identical language to the Coding page ================= */}
@@ -414,7 +414,7 @@ export default function WebDevelopment() {
 
           <div className="text-left order-2 lg:order-1">
 
-            <span className="relative inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#E7FAF0", color: "#127D4D" }}>
+            <span className="relative inline-flex items-center rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#fff", color: "#127D4D" }}>
               
               <span className="relative">Coding · Learning Area</span>
             </span>
@@ -426,7 +426,7 @@ export default function WebDevelopment() {
               </span>
             </h1>
 
-            <p className="mt-6 text-base sm:text-lg leading-7 sm:leading-8 text-gray-500 max-w-xl">
+            <p className="mt-6 text-base sm:text-lg leading-7 sm:leading-8 text-[#4A4F57] max-w-xl">
               Learn how modern websites and web applications are built.
               Explore the technologies, tools and workflows that power
               today&apos;s web—from HTML and CSS to React, APIs and
@@ -471,7 +471,7 @@ export default function WebDevelopment() {
         />
 
         {/* Divider */}
-        <div className="mt-16 sm:mt-24 lg:mt-28 h-px w-full bg-white " />
+        <div className="mt-16 sm:mt-24 lg:mt-28 h-px w-full bg-transparent " />
 
         {/* ============ Chapters ============ */}
 

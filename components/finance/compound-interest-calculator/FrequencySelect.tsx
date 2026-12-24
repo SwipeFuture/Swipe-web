@@ -53,7 +53,7 @@ export default function FrequencySelect({
 
   return (
     <div ref={wrapperRef} className="relative">
-      <span className="text-xs sm:text-sm font-semibold text-stone-600">{label}</span>
+      <span className="text-xs sm:text-sm font-semibold text-[#4A4F57]">{label}</span>
 
       <button
         ref={triggerRef}
@@ -61,10 +61,10 @@ export default function FrequencySelect({
         onClick={() => (open ? setOpen(false) : openDropdown())}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="mt-2 flex w-full items-center justify-between gap-2 rounded-2xl border border-amber-200/70 bg-white px-4 py-3 text-base font-semibold text-stone-800 shadow-sm outline-none transition-all duration-300 hover:border-amber-300 focus:border-amber-400 focus:ring-4 focus:ring-amber-100"
+        className="mt-2 flex w-full items-center justify-between gap-2 rounded-2xl border border-[#e6e6e3] bg-white px-4 py-3 text-base font-semibold text-stone-800 outline-none transition-all duration-300 hover:border-amber-300 focus:border-amber-400 focus:ring-4 focus:ring-[#FFF0B8]"
       >
         <span>{selected.label}</span>
-        <span className={`text-stone-400 transition-transform duration-300 ${open ? "rotate-180" : ""}`}>▾</span>
+        <span className={`text-[#4A4F57] transition-transform duration-300 ${open ? "rotate-180" : ""}`}>▾</span>
       </button>
 
       {open && (
@@ -85,7 +85,7 @@ export default function FrequencySelect({
                   setOpen(false);
                 }}
                 className={`flex w-full items-center rounded-xl px-3 py-2.5 text-left text-sm font-semibold transition-colors duration-150 ${
-                  f.value === value ? "bg-amber-100 text-amber-800" : "text-stone-600 hover:bg-amber-50"
+                  f.value === value ? "bg-[#FFF0B8] text-[#8F6E00]" : "text-[#4A4F57] hover:bg-[#FFF0B8]"
                 }`}
               >
                 {f.label}

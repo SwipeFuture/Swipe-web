@@ -56,12 +56,12 @@ export default function SleepCalculator() {
           <Chips theme="growth" options={[...MODES]} value={mode} onChange={setMode} />
           {mode === MODES[0] && (
             <label className="block">
-              <span className="text-xs font-semibold text-stone-600 sm:text-sm">Wake-up time</span>
+              <span className="text-xs font-semibold text-[#4A4F57] sm:text-sm">Wake-up time</span>
               <input
                 type="time"
                 value={wake}
                 onChange={(e) => e.target.value && setWake(e.target.value)}
-                className={`mt-2 w-full rounded-2xl border bg-white px-4 py-3 text-lg font-semibold text-stone-800 shadow-sm outline-none focus:ring-4 sm:w-60 ${t.ring}`}
+                className={`mt-2 w-full rounded-2xl border bg-white px-4 py-3 text-lg font-semibold text-stone-800 outline-none focus:ring-4 sm:w-60 ${t.ring}`}
               />
             </label>
           )}
@@ -76,7 +76,7 @@ export default function SleepCalculator() {
           {times.map(({ c, time }) => (
             <div key={c} className={`rounded-[24px] border p-5 text-center ${c === 6 || c === 5 ? "border-orange-300 bg-orange-50" : "border-stone-200 bg-white"}`}>
               <div className="text-2xl font-black tracking-tight text-stone-900 sm:text-3xl">{fmt(time)}</div>
-              <div className="mt-1 text-xs font-semibold text-stone-500">
+              <div className="mt-1 text-xs font-semibold text-[#4A4F57]">
                 {c} cycles · {(c * 1.5).toFixed(1)} h
               </div>
               {(c === 6 || c === 5) && <div className="mt-2 text-xs font-bold text-orange-600">Recommended</div>}

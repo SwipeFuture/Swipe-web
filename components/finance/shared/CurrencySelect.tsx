@@ -68,7 +68,7 @@ export default function CurrencySelect({
 
   return (
     <div ref={wrapperRef} className="relative">
-      <span className="text-xs sm:text-sm font-semibold text-stone-600">Currency</span>
+      <span className="text-xs sm:text-sm font-semibold text-[#4A4F57]">Currency</span>
 
       <button
         ref={triggerRef}
@@ -76,16 +76,16 @@ export default function CurrencySelect({
         onClick={() => (open ? setOpen(false) : openDropdown())}
         aria-haspopup="listbox"
         aria-expanded={open}
-        className="mt-2 flex w-full items-center justify-between gap-2 rounded-2xl border border-amber-200/70 bg-white px-4 py-3 text-base font-semibold text-stone-800 shadow-sm outline-none transition-all duration-300 hover:border-amber-300 focus:border-amber-400 focus:ring-4 focus:ring-amber-100"
+        className="mt-2 flex w-full items-center justify-between gap-2 rounded-2xl border border-[#e6e6e3] bg-white px-4 py-3 text-base font-semibold text-stone-800 outline-none transition-all duration-300 hover:border-amber-300 focus:border-amber-400 focus:ring-4 focus:ring-[#FFF0B8]"
       >
         <span className="flex items-center gap-2">
-          <span className="inline-flex w-8 justify-center text-amber-600">
+          <span className="inline-flex w-8 justify-center text-[#8F6E00]">
             {value.position === "none" ? "#" : value.symbol}
           </span>
           {value.code}
-          <span className="hidden sm:inline text-stone-400 font-normal">— {value.name}</span>
+          <span className="hidden sm:inline text-[#4A4F57] font-normal">— {value.name}</span>
         </span>
-        <span className={`text-stone-400 transition-transform duration-300 ${open ? "rotate-180" : ""}`}>▾</span>
+        <span className={`text-[#4A4F57] transition-transform duration-300 ${open ? "rotate-180" : ""}`}>▾</span>
       </button>
 
       {mounted &&
@@ -95,7 +95,7 @@ export default function CurrencySelect({
             ref={panelRef}
             role="listbox"
             style={{ position: "absolute", top: coords.top, left: coords.left, width: coords.width }}
-            className="z-50 origin-top rounded-2xl border border-[#ececea] bg-white/95 shadow-amber-900/10"
+            className="z-50 origin-top rounded-2xl border border-[#ececea] bg-white/95"
           >
             <div className="max-h-72 overflow-y-auto p-1.5">
               {CURRENCIES.map((c) => (
@@ -110,17 +110,17 @@ export default function CurrencySelect({
                   }}
                   className={`flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left text-sm transition-colors duration-150 ${
                     c.code === value.code
-                      ? "bg-amber-100 text-amber-800"
-                      : "text-stone-600 hover:bg-amber-50"
+                      ? "bg-[#FFF0B8] text-[#8F6E00]"
+                      : "text-[#4A4F57] hover:bg-[#FFF0B8]"
                   }`}
                 >
-                  <span className="inline-flex w-8 justify-center font-semibold text-amber-600">
+                  <span className="inline-flex w-8 justify-center font-semibold text-[#8F6E00]">
                     {c.position === "none" ? "#" : c.symbol}
                   </span>
                   <span className="font-semibold">{c.code}</span>
-                  <span className="text-stone-400">{c.name}</span>
+                  <span className="text-[#4A4F57]">{c.name}</span>
                   {c.code === value.code && (
-                    <span className="ml-auto text-amber-600">✓</span>
+                    <span className="ml-auto text-[#8F6E00]">✓</span>
                   )}
                 </button>
               ))}

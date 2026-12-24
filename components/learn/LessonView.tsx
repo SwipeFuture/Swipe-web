@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { THEMES } from "@/components/tools/themes";
+import Mascot from "@/components/home/Mascot";
 import JsonLd from "@/components/seo/JsonLd";
 import AdviceNote from "@/components/learn/AdviceNote";
 import { SITE_UPDATED, SITE_UPDATED_LABEL, SITE_URL } from "@/lib/site";
@@ -48,11 +49,13 @@ function withHighlights(text: string, highlights: Highlight[] = []): ReactNode[]
   return parts;
 }
 
-function Swipey({ text }: { text: string }) {
+// Swipey in the colour of the area, his line as plain text next to him (like in the app)
+type Area = "coding" | "finance" | "growth" | "ai";
+function Swipey({ text, area }: { text: string; area: Area }) {
   return (
-    <div className="mb-4 flex items-start gap-3">
-      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-black text-base">🤖</div>
-      <div className="rounded-2xl rounded-tl-sm border border-stone-200 bg-white px-4 py-2.5 text-sm leading-6 text-stone-600 shadow-sm">{text}</div>
+    <div className="mb-4 flex items-center gap-3">
+      <Mascot name={`swipey-${area}`} className="w-14 flex-none" />
+      <p className="text-[15px] font-semibold leading-6 text-[#4A4F57]">{text}</p>
     </div>
   );
 }
@@ -61,16 +64,16 @@ function CodeBox({ code, caption }: { code: string; caption?: string }) {
   return (
     <figure className="mt-5">
       <pre className="overflow-x-auto rounded-2xl bg-[#0f1115] p-4 font-mono text-[13px] leading-6 text-stone-100 sm:p-5 sm:text-sm">{code}</pre>
-      {caption && <figcaption className="mt-2 text-xs leading-5 text-stone-500 sm:text-sm">{caption}</figcaption>}
+      {caption && <figcaption className="mt-2 text-xs leading-5 text-[#4A4F57] sm:text-sm">{caption}</figcaption>}
     </figure>
   );
 }
 
-function BlockView({ block }: { block: Block }) {
+function BlockView({ block, area }: { block: Block; area: Area }) {
   if (block.type === "text") {
     return (
-      <div className="rounded-[28px] border border-[#ececea] bg-white p-6 shadow-lg sm:p-8">
-        {block.robotComment && <Swipey text={block.robotComment} />}
+      <div className="rounded-[28px] bg-white p-6 sm:p-8">
+        {block.robotComment && <Swipey text={block.robotComment} area={area} />}
         <p className="text-base leading-8 text-stone-700 sm:text-lg sm:leading-9">{withHighlights(block.body, block.highlights)}</p>
         {block.code && <CodeBox code={block.code.code} caption={block.code.caption} />}
       </div>
@@ -78,8 +81,8 @@ function BlockView({ block }: { block: Block }) {
   }
   if (block.type === "code") {
     return (
-      <div className="rounded-[28px] border border-[#ececea] bg-white p-6 shadow-lg sm:p-8">
-        {block.robotComment && <Swipey text={block.robotComment} />}
+      <div className="rounded-[28px] bg-white p-6 sm:p-8">
+        {block.robotComment && <Swipey text={block.robotComment} area={area} />}
         <CodeBox code={block.code} caption={block.caption} />
       </div>
     );
@@ -146,23 +149,23 @@ export default function LessonView({
         ]}
       />
       <div className="relative mx-auto max-w-3xl px-5 sm:px-8">
-        <nav className="flex flex-wrap items-center gap-2 text-xs font-semibold text-stone-500 sm:text-sm">
+        <nav className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#4A4F57] sm:text-sm">
           <Link href="/learn" className="hover:text-stone-800">Learn</Link>
           <span>/</span>
           <Link href={base} className="hover:text-stone-800">{track.track}</Link>
           <span>/</span>
-          <span className="text-stone-400">Level {level}</span>
+          <span className="text-[#4A4F57]">Level {level}</span>
         </nav>
 
         <header className="mt-8">
-          <span className={`inline-flex items-center rounded-full border px-3.5 py-1.5 text-xs font-semibold tracking-wide ${t.chip}`}>
+          <span className={`inline-flex items-center rounded-lg bg-white px-2.5 py-1 text-[14px] font-bold ${t.accentText}`}>
             {chapter.title} · Lesson {position} of {total}
           </span>
           <h1 className="mt-5 text-4xl font-black tracking-tight text-black sm:text-5xl">{lesson.title}</h1>
-          <p className="mt-3 text-sm text-stone-500">
+          <p className="mt-3 text-sm text-[#4A4F57]">
             A free lesson from {app.name} · {track.track}, level {level} · updated {SITE_UPDATED_LABEL}
           </p>
-          <p className="mt-1 text-xs text-stone-400">
+          <p className="mt-1 text-xs text-[#4A4F57]">
             By the SwipeFuture team, founded by Colin ·{" "}
             <Link href="/about#how-we-make-lessons" className="underline-offset-2 hover:underline">
               how we make lessons
@@ -175,7 +178,7 @@ export default function LessonView({
 
         <div className="mt-10 space-y-5 sm:space-y-6">
           {lesson.blocks.map((b, i) => (
-            <BlockView key={i} block={b} />
+            <BlockView key={i} block={b} area={app.theme} />
           ))}
         </div>
 
@@ -189,20 +192,20 @@ export default function LessonView({
 
         <div className="mt-12 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {prev ? (
-            <Link href={`${base}/${prev.slug}`} className="rounded-[22px] border border-[#ececea] bg-white p-5 shadow-sm transition-all hover:shadow-lg">
-              <span className="text-xs font-semibold text-stone-400">← Previous</span>
+            <Link href={`${base}/${prev.slug}`} className="rounded-[22px] bg-white p-5 transition-all">
+              <span className="text-xs font-semibold text-[#4A4F57]">← Previous</span>
               <div className="mt-1 font-bold text-stone-800">{prev.title}</div>
             </Link>
           ) : (
             <span />
           )}
           {next ? (
-            <Link href={`${base}/${next.slug}`} className={`rounded-[22px] p-5 text-right shadow-lg transition-all hover:scale-[1.01] ${t.button}`}>
+            <Link href={`${base}/${next.slug}`} className={`rounded-[22px] p-5 text-right transition-all ${t.button}`}>
               <span className="text-xs font-semibold opacity-70">Next lesson →</span>
               <div className="mt-1 font-bold">{next.title}</div>
             </Link>
           ) : (
-            <Link href={base} className={`rounded-[22px] p-5 text-right shadow-lg ${t.button}`}>
+            <Link href={base} className={`rounded-[22px] p-5 text-right ${t.button}`}>
               <span className="text-xs font-semibold opacity-70">You finished the free levels 🎉</span>
               <div className="mt-1 font-bold">Back to {track.track} →</div>
             </Link>
@@ -214,14 +217,14 @@ export default function LessonView({
           if (!area) return null;
           return (
             <div className="mt-14">
-              <h2 className="text-sm font-bold  text-stone-400">Free {area.label.toLowerCase()} tools</h2>
+              <h2 className="text-sm font-bold  text-[#4A4F57]">Free {area.label.toLowerCase()} tools</h2>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 {area.tools.slice(0, 5).map((tool) => (
-                  <Link key={tool.href} href={tool.href} className="rounded-full border border-[#ececea] bg-white px-4 py-2 text-sm font-semibold text-stone-700 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md">
+                  <Link key={tool.href} href={tool.href} className="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-stone-700 transition-all">
                     {tool.title}
                   </Link>
                 ))}
-                <Link href="/advisor" className="rounded-full border border-[#ececea] bg-white px-4 py-2 text-sm font-semibold text-stone-700 shadow-sm">
+                <Link href="/advisor" className="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-stone-700">
                   🧭 Learning Advisor
                 </Link>
               </div>
