@@ -165,7 +165,7 @@ const SECTIONS: {
     title: "Children's Privacy",
     blocks: [
       "The SwipeFuture app is made for a general audience. You need to be at least 13 to have an account.",
-      "We ask for your age range before an account is created. Anyone who chooses \"Under 13\" cannot create an account; that answer stays on the phone and is not sent to us. If someone signs in with Apple for the first time and then chooses \"Under 13\", we delete the new account right away. The trial lessons work without an account and store nothing about you on our servers.",
+      "We ask for your age range before an account is created. Anyone who chooses \"Under 13\" cannot create an account with that answer, and the answer is not saved or sent to us. If someone signs in with Apple for the first time and then chooses \"Under 13\", we delete the new account right away. The trial lessons work without an account and store nothing about you on our servers.",
       "For 13- to 15-year-olds, the profile starts hidden from the leaderboard and name search. They can change this in Settings.",
       "In some countries you need a parent's or guardian's permission until you are older than 13 (in parts of the European Union until 16). If that applies to you, please ask them before you create an account.",
       "If you are a parent or guardian and believe your child under 13 has an account, email us at swipefuture@icloud.com and we will delete it.",

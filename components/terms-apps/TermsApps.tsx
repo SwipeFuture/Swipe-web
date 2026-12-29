@@ -16,7 +16,8 @@ const SECTIONS: PolicySection[] = [
     title: "Your Account",
     blocks: [
       "You need to be at least 13 to have an account. If you are under 18, please ask a parent or guardian before you create an account, and always before you buy something.",
-      "Choose your real age range, keep your password to yourself, and tell us if you think someone else is using your account.",
+      "You are responsible for giving your real age range. If we learn that someone gave a false age and is under 13, we delete the account.",
+      "Keep your password to yourself, and tell us if you think someone else is using your account.",
       "You can delete your account at any time in Settings → Delete Account.",
     ],
   },
