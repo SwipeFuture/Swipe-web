@@ -194,7 +194,7 @@ export default function SwipeApps() {
           <p>
             This page describes the SwipeFuture app before its release. It makes no promises about results, and features can change
             before and after the release. The legal details are in the{" "}
-            <Link href="/privacy-policy-apps" className="font-bold text-[#121212] underline decoration-2 underline-offset-4">App Privacy Policy</Link>{" "}
+            <Link href="/privacy-policy-apps" className="font-bold text-[#121212] underline decoration-2 underline-offset-4">App Privacy Policy</Link>, the <Link href="/terms-apps" className="font-bold text-[#121212] underline decoration-2 underline-offset-4">Terms of Use</Link>{" "}
             and in{" "}
             <a href={EULA} target="_blank" rel="noopener noreferrer" className="font-bold text-[#121212] underline decoration-2 underline-offset-4">Apple&apos;s terms for apps</a>.
             Questions? <Link href="/contact" className="font-bold text-[#121212] underline decoration-2 underline-offset-4">Contact us</Link>.
