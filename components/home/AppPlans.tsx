@@ -1,5 +1,5 @@
 // How the plans in the SwipeFuture app work — explained plainly, nothing to buy on the website.
-// Plan names and daily tokens mirror the apps' lib/tokens.js (Free 1,000, Go 2,000, Pro unlimited).
+// Plan names and daily tokens mirror the app's lib/tokens.js (Free 1,000, Go 2,000, Pro unlimited; lesson 100, quiz or test 200).
 // No prices here on purpose: Apple sets them per country and the app shows the exact price first.
 
 const wide = { fontStretch: "125%" } as const;
@@ -11,7 +11,7 @@ const PLANS = [
 ];
 
 const FACTS = [
-  { t: "Only for the apps", d: "Plans are for the iPhone app and what's inside it. Everything on this website stays free, there is nothing to buy here." },
+  { t: "Only for the app", d: "Plans are for the SwipeFuture iPhone app. Everything on this website stays free, there is nothing to buy here." },
   { t: "Bought through Apple", d: "You subscribe with your Apple ID in the App Store. We never see your card or payment details." },
   { t: "Cancel any time", d: "In your iPhone Settings → your name → Subscriptions. No emails, no phone call, no questions." },
   { t: "One plan, all four areas", d: "A plan works for your SwipeFuture account in Coding, Finance, Personal Growth and AI." },
@@ -30,8 +30,8 @@ export default function AppPlans({ headingLevel = "h3" }: { headingLevel?: "h2" 
         Free to use. Plans if you want more.
       </H>
       <p className="mt-4 max-w-2xl text-[17px] leading-8 text-[#3a3a38]">
-        Every lesson in the app costs a few tokens. The free plan gives you enough for a steady habit. Go and Pro are monthly or yearly
-        subscriptions, and the exact price in your currency is shown in the app before you decide.
+        In the app, a new lesson costs 100 tokens and a quiz or level test 200. Anything you have already opened is free to repeat, and your
+        tokens refill at midnight. Go and Pro are monthly or yearly subscriptions, and the exact price in your currency is shown in the app before you decide.
       </p>
 
       <div className="mt-8 grid gap-4 md:grid-cols-3">

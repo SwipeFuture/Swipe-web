@@ -4,6 +4,7 @@ import KeynoteFilm from "@/components/home/KeynoteFilm";
 import PhoneShot from "@/components/home/PhoneShot";
 import AppPlans from "@/components/home/AppPlans";
 import styles from "@/components/home/home.module.css";
+import index from "@/content/learn/index.json";
 
 // The /apps page (2026-11-13): the four apps become ONE app, SwipeFuture, after Apple's 4.3 review.
 // Screenshots of the new app since 2026-12-24 (the old single apps are gone); only what is already
@@ -34,38 +35,37 @@ const BLUE_EDGE = "#B8D4FF";
 const AREAS = [
   {
     slug: "coding", look: "#D3F6E4", host: "Byte", name: "Coding", bright: "#22E08A", dark: "#127D4D", tint: "#D3F6E4", light: "#B9F5D6",
-    intro: "Programming from your first line of code, with a real code example in every lesson.",
-    tracks: ["Python", "JavaScript", "TypeScript", "HTML", "Java", "C#", "C++", "Go", "Rust", "Ship It"],
+    intro: "Programming from your first line of code, with real code to read, fix and complete.",
   },
   {
     slug: "finance", look: "#FFF0B8", host: "Coco", name: "Finance", bright: "#FACC15", dark: "#8F6E00", tint: "#FFF0B8", light: "#FBE58A",
     intro: "Budgeting, investing, credit, taxes and retirement with concrete numbers. Educational only, not financial advice.",
-    tracks: ["Money Basics", "Investing Fundamentals", "Stock Market & Trading", "Credit & Debt", "Taxes", "Retirement & FIRE", "Real Estate", "Crypto & Alternative Assets", "Corporate Finance"],
   },
   {
     slug: "growth", look: "#FFE1C8", host: "Scout", name: "Personal Growth", bright: "#FB923C", dark: "#C2410C", tint: "#FFE1C8", light: "#FED2AE",
     intro: "Habits, focus, sleep, stress and confidence as ideas you can try the same day. Not medical advice.",
-    tracks: ["Habits & Routines", "Focus & Productivity", "Stress & Resilience", "Sleep", "Fitness & Movement", "Mindset & Confidence", "Relationships", "Purpose & Direction"],
   },
   {
     slug: "ai", look: "#E6DDFF", host: "Lumi", name: "AI", bright: "#8B5CF6", dark: "#6D28D9", tint: "#E6DDFF", light: "#D6C8FB",
     intro: "How AI works, how to prompt it well and how to build with it. The app teaches about AI, there is no chatbot inside.",
-    tracks: ["AI Fundamentals", "Using AI Tools Well", "Prompt Engineering", "Machine Learning", "Deep Learning", "Building With AI APIs", "AI Agents & Automation", "AI Ethics & Safety"],
   },
 ] as const;
+
+// the same track names as in the app, from the lesson library
+const tracksOf = (area: string) => index.filter((e) => e.app === area).map((e) => e.track);
 
 const CERTAIN = [
   ["Four areas, one app", "Coding, Finance, Personal Growth and AI live in the same app. You switch between them at the top of the screen."],
   ["One account", "Sign up once with email or Sign in with Apple. Your progress in every area belongs to the same profile."],
-  ["Free tokens every day", "Lessons cost a few tokens. The free plan refills every day. Go and Pro are optional subscriptions."],
-  ["The full tracks", "The website has the first two levels of each track. The app has every level, with quizzes and level tests."],
+  ["Free tokens every day", "A new lesson costs 100 tokens, and the free plan gives you 1,000 every day. Go and Pro are optional subscriptions."],
+  ["The full tracks", "The website has the first two levels of each track. The app has all of them: more than 2,500 lessons, with quizzes and level tests."],
 ] as const;
 
 const INSIDE = [
-  ["Learning advisor", "A few questions about your goal, then a track and a level to aim for in the area you chose."],
+  ["Miso, your advisor", "One advisor for all four areas. Tell Miso your goal, take a short level test and save up to five plans."],
   ["Daily streak", "One lesson a day keeps it going. An evening reminder is optional and off unless you turn it on."],
-  ["Stars, XP and levels", "Up to three stars per level, level tests to move on, and your statistics over the weeks."],
-  ["Leaderboards", "Compare with other learners, or hide yourself from the leaderboards completely in the settings."],
+  ["Stars, XP and levels", "Up to three stars for every quiz and level test, a test at the end of a level to open the next one, and your statistics."],
+  ["Leaderboards", "One for the whole app and one per area. You can hide yourself from all of them in the settings."],
 ] as const;
 
 const SCREENS = [
@@ -145,12 +145,12 @@ export default function SwipeApps() {
             {AREAS.map((a) => (
               <article key={a.slug} className="relative overflow-hidden rounded-[26px] p-6 sm:p-8" style={{ background: a.look }}>
                 <div className="relative z-10 max-w-[72%]">
-                  <span className="inline-block rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#fff", color: a.dark }}>{a.tracks.length} tracks with {a.host}</span>
+                  <span className="inline-block rounded-lg px-2.5 py-1 text-[14px] font-bold" style={{ background: "#fff", color: a.dark }}>{tracksOf(a.slug).length} tracks with {a.host}</span>
                   <h3 className="mt-4 text-[28px] font-extrabold leading-none" style={wide}>{a.name}</h3>
                   <p className="mt-3 text-[16px] leading-7 text-[#3a3a38]">{a.intro}</p>
                 </div>
                 <ul className="relative z-10 mt-5 flex flex-wrap gap-2">
-                  {a.tracks.map((t) => (
+                  {tracksOf(a.slug).map((t) => (
                     <li key={t} className="rounded-lg px-2.5 py-1 text-[13px] font-semibold" style={{ background: "#fff", color: INK }}>{t}</li>
                   ))}
                 </ul>

@@ -3,21 +3,21 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 
-// Homepage section: a short note about the four SwipeFuture apps, plus a compact
+// Homepage section: a short note about the four areas of the SwipeFuture app, plus a compact
 // "free on the web" row (lessons, tools, advisor) — one section instead of three,
 // so the homepage stays short.
 
 const APPS = [
-  { slug: "coding", name: "SwipeFuture Coding", tagline: "Programming", glow: "bg-green-400" },
-  { slug: "finance", name: "SwipeFuture Finance", tagline: "Money", glow: "bg-amber-400" },
-  { slug: "growth", name: "SwipeFuture Personal Growth", tagline: "Personal growth", glow: "bg-orange-400" },
-  { slug: "ai", name: "SwipeFuture AI", tagline: "AI", glow: "bg-violet-400" },
+  { slug: "coding", name: "Coding", tagline: "Programming", glow: "bg-green-400" },
+  { slug: "finance", name: "Finance", tagline: "Money", glow: "bg-amber-400" },
+  { slug: "growth", name: "Personal Growth", tagline: "Personal growth", glow: "bg-orange-400" },
+  { slug: "ai", name: "AI", tagline: "AI", glow: "bg-violet-400" },
 ];
 
 const FREE = [
-  { href: "/learn", emoji: "📚", title: "384 free lessons", text: "Python, investing, habits, AI and more — no account needed." },
-  { href: "/tools", emoji: "🧮", title: "16 free tools", text: "Budget, debt & FIRE calculators, quizzes, typing test, prompt builder." },
-  { href: "/advisor", emoji: "🧭", title: "Learning advisor", text: "Four questions, then your personal learning path." },
+  { href: "/learn", emoji: "📚", title: "Free lessons", text: "Python, investing, habits, AI and more — no account needed." },
+  { href: "/tools", emoji: "🧮", title: "Free tools", text: "Budget, debt & FIRE calculators, quizzes, typing test, prompt builder." },
+  { href: "/advisor", emoji: "🧭", title: "Learning advisor", text: "Your goal, your level, then your learning path." },
 ];
 
 export default function SwipeAppsSection() {
@@ -53,7 +53,7 @@ export default function SwipeAppsSection() {
           <div className="text-center">
             <span className="inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 px-4 py-2 text-xs sm:text-sm font-semibold tracking-wide text-stone-600">
               <span className="w-2 h-2 rounded-full bg-amber-500" />
-              SwipeFuture Apps · Coming soon
+              The SwipeFuture app · Coming soon
             </span>
 
             <h2 className="mt-6 sm:mt-8 text-4xl sm:text-5xl md:text-6xl font-black leading-[0.95] tracking-[-0.04em] text-stone-800">
@@ -64,7 +64,7 @@ export default function SwipeAppsSection() {
             </h2>
 
             <p className="mt-6 max-w-xl mx-auto text-base sm:text-lg leading-7 sm:leading-8 text-stone-500">
-              Four learning apps with short, swipeable lessons in coding, money, personal growth and AI.
+              One learning app with short, swipeable lessons in coding, money, personal growth and AI.
             </p>
 
             <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
@@ -79,7 +79,7 @@ export default function SwipeAppsSection() {
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={`/logo-${app.slug}-black.png`}
-                      alt={`${app.name} app icon`}
+                      alt={`${app.name} area`}
                       width={72}
                       height={72}
                       loading="lazy"
@@ -96,7 +96,7 @@ export default function SwipeAppsSection() {
               href="/apps"
               className="group relative mt-10 inline-flex items-center gap-2 overflow-hidden rounded-full bg-black text-white px-8 py-4 transition-all duration-300 hover:scale-105 hover:-translate-y-1"
             >
-              <span className="relative">About the apps</span>
+              <span className="relative">About the app</span>
               <span className="relative transition-transform duration-300 group-hover:translate-x-1">→</span>
             </Link>
           </div>

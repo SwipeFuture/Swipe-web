@@ -30,8 +30,19 @@ const securityHeaders = [
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
 ];
 
+// Lessons that got a new name in the app (scripts/sync-lessons.mjs reports them).
+const movedLessons = [
+  ["/learn/coding/html/opening-closing-and-self-closing-tags", "/learn/coding/html/opening-closing-and-void-tags"],
+  ["/learn/finance/investing-fundamentals/why-investing-beats-just-saving", "/learn/finance/investing-fundamentals/saving-vs-investing"],
+  ["/learn/finance/money-basics/choosing-a-tracking-method", "/learn/finance/money-basics/choosing-a-budgeting-method"],
+  ["/learn/personal-growth/relationships-and-communication/resist-the-urge-to-one-up", "/learn/personal-growth/relationships-and-communication/don-t-hijack-the-story"],
+];
+
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  async redirects() {
+    return movedLessons.map(([source, destination]) => ({ source, destination, permanent: true }));
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

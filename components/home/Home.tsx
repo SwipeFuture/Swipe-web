@@ -227,15 +227,15 @@ function HowItWorks() {
           <Step n="2" color={AREAS[0]} title="Try it right away" text="Fill in a blank, pick an answer or spot the mistake, right after you read it.">
             <TryIt />
           </Step>
-          <Step n="3" color={AREAS[3]} title="Check what stuck" text="Every chapter ends with a short quiz. Get it right and the next level opens.">
+          <Step n="3" color={AREAS[3]} title="Check what stuck" text="Every chapter ends with a short quiz. In the app, the level test then opens the next level.">
             <div className="flex items-center justify-between">
               <span className="text-[15px] font-bold">Chapter quiz</span>
-              <span className="text-[15px] font-extrabold text-[#6D28D9]">3 / 3</span>
+              <span className="text-[15px] font-extrabold text-[#6D28D9]">8 / 8</span>
             </div>
             <div className="mt-3 flex gap-1.5">
               {[0, 1, 2].map((i) => <span key={i} className="h-2.5 flex-1 rounded-full bg-[#8B5CF6]" />)}
             </div>
-            <p className="mt-3 inline-block rounded-lg bg-[#E6DDFF] px-2.5 py-1 text-[14px] font-bold text-[#6D28D9]">Level 3 unlocked</p>
+            <p className="mt-3 inline-block rounded-lg bg-[#E6DDFF] px-2.5 py-1 text-[14px] font-bold text-[#6D28D9]">All three stars</p>
           </Step>
         </ol>
       </div>
@@ -301,10 +301,10 @@ function Tools() {
 /* ---------------- Apps ---------------- */
 
 const APP_LIST = [
-  { slug: "coding", name: "Coding", color: "#22E08A", what: "Python, JavaScript, HTML and 7 more, from zero to real projects." },
-  { slug: "finance", name: "Finance", color: "#FACC15", what: "Budgeting, investing, credit, taxes and retirement." },
-  { slug: "growth", name: "Personal Growth", color: "#FB923C", what: "Habits, focus, sleep, mindset and relationships." },
-  { slug: "ai", name: "AI", color: "#8B5CF6", what: "How AI works, prompting, agents and building with AI." },
+  { slug: "coding", name: "Coding", color: "#22E08A", what: "Nine languages from Python to Rust, and Ship It for Git, hosting and app stores." },
+  { slug: "finance", name: "Finance", color: "#FACC15", what: "Budgeting, investing, credit, taxes, real estate and retirement." },
+  { slug: "growth", name: "Personal Growth", color: "#FB923C", what: "Habits, focus, stress, sleep, fitness and relationships." },
+  { slug: "ai", name: "AI", color: "#8B5CF6", what: "How AI works, prompting, machine learning, agents and AI safety." },
 ] as const;
 
 function Apps() {
@@ -319,7 +319,7 @@ function Apps() {
             </h2>
             <p className="mt-6 max-w-lg text-lg leading-8 text-white/75">
               One app with four areas. The website has the first two levels of every track, the iPhone app has all of them, plus everything that keeps you
-              going: a daily streak, chapter quizzes and level tests, a learning advisor, your statistics and a leaderboard.
+              going: a daily streak, level tests, stars, your statistics, a leaderboard and Miso, the advisor who plans your path across all four areas.
             </p>
             <ul className="mt-8 grid gap-3 sm:grid-cols-2">
               {APP_LIST.map((a) => (

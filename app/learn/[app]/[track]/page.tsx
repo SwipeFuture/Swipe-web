@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import JsonLd from "@/components/seo/JsonLd";
 import { THEMES } from "@/components/tools/themes";
-import { LEARN_APPS, appByUrl, flatLessons, getTrack, lessonDescription, tracksOf } from "@/lib/learn";
+import { LEARN_APPS, appByUrl, flatLessons, getTrack, lessonDescription, SETUP_SLUG, testSlug, tracksOf } from "@/lib/learn";
 import { SITE_URL } from "@/lib/site";
 
 type Params = { app: string; track: string };
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return {
     alternates: { canonical: `/learn/${app.url}/${track.slug}` },
     title: [`Learn ${track.track} — ${n} Free Beginner Lessons | ${app.name}`, `Learn ${track.track} — ${n} Free Lessons | SwipeFuture`, `${track.track} — Free Lessons | SwipeFuture`].find((v) => v.length <= 60) ?? `${track.track} | SwipeFuture`,
-    description: `Learn ${track.track} for free: ${n} short beginner lessons with real examples, practice questions and a quiz after every chapter.`,
+    description: `Learn ${track.track} for free: ${n} short beginner lessons with real examples, interactive tasks and a quiz after every chapter.`,
   };
 }
 
@@ -36,7 +36,6 @@ export default async function TrackPage({ params }: { params: Promise<Params> })
   const lessons = flatLessons(track);
   const base = `/learn/${app.url}/${track.slug}`;
   const first = lessons[0]?.lesson;
-  let n = 0;
 
   return (
     <section className="relative overflow-hidden py-24 sm:py-32">
@@ -76,16 +75,21 @@ export default async function TrackPage({ params }: { params: Promise<Params> })
 
         <header className="mt-8 text-center">
           <span className={`inline-flex items-center rounded-lg bg-white px-2.5 py-1 text-[14px] font-bold ${t.accentText}`}>{app.name} · free lessons</span>
-          <h1 className="mt-5 text-4xl font-black tracking-tight text-black sm:text-6xl">
+          <h1 className="mt-5 text-4xl font-black tracking-tight text-black [overflow-wrap:anywhere] sm:text-6xl">
             Learn <span className={`${t.gradientText} bg-clip-text text-transparent`}>{track.track}</span>
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-base leading-7 text-[#4A4F57] sm:text-lg">
-            {lessons.length} short lessons from the first two levels of the {track.track} track — real examples, quick checks and a quiz after every chapter. About 5 minutes each.
+            {lessons.length} short lessons from the first two levels of the {track.track} track — real examples, tasks that explain every mistake and a quiz after every chapter.
           </p>
           {first && (
             <Link href={`${base}/${first.slug}`} className={`mt-8 inline-flex rounded-xl px-8 py-4 text-sm font-semibold transition-all sm:text-base ${t.button}`}>
               Start with “{first.title}” →
             </Link>
+          )}
+          {track.levels.some((l) => l.setup) && (
+            <p className="mt-5 text-[15px] font-semibold text-[#3a3a38]">
+              <Link href={`${base}/${SETUP_SLUG}`} className="underline decoration-2 underline-offset-4">Set up {track.track} on your own device</Link>
+            </p>
           )}
         </header>
 
@@ -99,7 +103,7 @@ export default async function TrackPage({ params }: { params: Promise<Params> })
                     <h3 className="text-base font-bold text-stone-800 sm:text-lg">{ch.title}</h3>
                     <ol className="mt-4 space-y-2">
                       {ch.lessons.map((l) => {
-                        n += 1;
+                        const n = lessons.findIndex((x) => x.lesson === l) + 1;
                         return (
                           <li key={l.slug}>
                             <Link href={`${base}/${l.slug}`} className="group flex items-center gap-4 rounded-2xl px-3 py-2.5 transition-colors hover:bg-white">
@@ -111,9 +115,15 @@ export default async function TrackPage({ params }: { params: Promise<Params> })
                         );
                       })}
                     </ol>
-                    {ch.quiz && <p className="mt-3 pl-3 text-xs font-semibold text-[#4A4F57]">+ chapter quiz ({ch.quiz.questions.length} questions) at the end</p>}
+                    {ch.quiz && <p className="mt-3 pl-3 text-xs font-semibold text-[#4A4F57]">+ chapter quiz ({ch.quiz.questions.length} tasks) at the end</p>}
                   </div>
                 ))}
+                {lv.test && (
+                  <Link href={`${base}/${testSlug(lv.number)}`} className="block rounded-[28px] bg-white p-6 sm:p-8">
+                    <span className="text-base font-bold text-stone-800 underline decoration-2 underline-offset-4 sm:text-lg">Level {lv.number} test</span>
+                    <span className="mt-1 block text-[15px] leading-6 text-[#4A4F57]">{lv.test.questions.length} tasks about the whole level{lv.bonus ? `, and the bonus project “${lv.bonus.title.replace(/^Mini Project: /, "")}”` : ""}</span>
+                  </Link>
+                )}
               </div>
             </div>
           ))}

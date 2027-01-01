@@ -1,94 +1,19 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { THEMES } from "@/components/tools/themes";
-import Mascot from "@/components/home/Mascot";
+import Mascot, { AREA_MASCOT } from "@/components/home/Mascot";
 import JsonLd from "@/components/seo/JsonLd";
 import AdviceNote from "@/components/learn/AdviceNote";
 import { SITE_UPDATED, SITE_UPDATED_LABEL, SITE_URL } from "@/lib/site";
 import { TOOL_AREAS } from "@/lib/tools-catalog";
-import type { Block, Chapter, Highlight, LearnApp, Lesson, Track } from "@/lib/learn";
-import { ChapterQuiz, PracticeCard } from "./Exercise";
+import { SETUP_SLUG, testSlug, type Chapter, type LearnApp, type Lesson, type Level, type Track } from "@/lib/learn";
+import BlockView from "./Pages";
+import { areaVars, Card, FOCUS } from "./rich";
+import SetupGuide from "./SetupGuide";
+import { QuizRunner } from "./Tasks";
 
-// One lesson as a readable page of app-style cards. Text and code are plain server
-// HTML (fully indexable); the practice questions are small client islands.
-
-const HL: Record<string, string> = {
-  green: "bg-emerald-100/80 text-emerald-800",
-  blue: "bg-sky-100/80 text-sky-800",
-  violet: "bg-violet-100/80 text-violet-800",
-  yellow: "bg-amber-100/80 text-amber-800",
-  orange: "bg-orange-100/80 text-orange-800",
-};
-
-function withHighlights(text: string, highlights: Highlight[] = []): ReactNode[] {
-  let parts: ReactNode[] = [text];
-  highlights.forEach((h, hi) => {
-    const next: ReactNode[] = [];
-    let done = false;
-    for (const p of parts) {
-      if (done || typeof p !== "string") {
-        next.push(p);
-        continue;
-      }
-      const at = p.indexOf(h.text);
-      if (at < 0) {
-        next.push(p);
-        continue;
-      }
-      next.push(p.slice(0, at));
-      next.push(
-        <mark key={`h${hi}`} className={`rounded-md px-1 py-0.5 font-semibold ${HL[h.color] ?? HL.green}`}>
-          {h.text}
-        </mark>
-      );
-      next.push(p.slice(at + h.text.length));
-      done = true;
-    }
-    parts = next;
-  });
-  return parts;
-}
-
-// Swipey in the colour of the area, his line as plain text next to him (like in the app)
-type Area = "coding" | "finance" | "growth" | "ai";
-function Swipey({ text, area }: { text: string; area: Area }) {
-  return (
-    <div className="mb-4 flex items-center gap-3">
-      <Mascot name={`swipey-${area}`} className="w-14 flex-none" />
-      <p className="text-[15px] font-semibold leading-6 text-[#4A4F57]">{text}</p>
-    </div>
-  );
-}
-
-function CodeBox({ code, caption }: { code: string; caption?: string }) {
-  return (
-    <figure className="mt-5">
-      <pre className="overflow-x-auto rounded-2xl bg-[#0f1115] p-4 font-mono text-[13px] leading-6 text-stone-100 sm:p-5 sm:text-sm">{code}</pre>
-      {caption && <figcaption className="mt-2 text-xs leading-5 text-[#4A4F57] sm:text-sm">{caption}</figcaption>}
-    </figure>
-  );
-}
-
-function BlockView({ block, area }: { block: Block; area: Area }) {
-  if (block.type === "text") {
-    return (
-      <div className="rounded-[28px] bg-white p-6 sm:p-8">
-        {block.robotComment && <Swipey text={block.robotComment} area={area} />}
-        <p className="text-base leading-8 text-stone-700 sm:text-lg sm:leading-9">{withHighlights(block.body, block.highlights)}</p>
-        {block.code && <CodeBox code={block.code.code} caption={block.code.caption} />}
-      </div>
-    );
-  }
-  if (block.type === "code") {
-    return (
-      <div className="rounded-[28px] bg-white p-6 sm:p-8">
-        {block.robotComment && <Swipey text={block.robotComment} area={area} />}
-        <CodeBox code={block.code} caption={block.caption} />
-      </div>
-    );
-  }
-  return <PracticeCard block={block} />;
-}
+// One lesson as a readable page of cards, in the look of the app. Text and code are plain
+// server HTML (fully indexable); tasks and everything to press are client islands.
 
 export default function LessonView({
   app,
@@ -97,6 +22,7 @@ export default function LessonView({
   level,
   chapter,
   lastInChapter,
+  lastInLevel,
   prev,
   next,
   position,
@@ -105,9 +31,10 @@ export default function LessonView({
   app: LearnApp;
   track: Track;
   lesson: Lesson;
-  level: number;
+  level: Level;
   chapter: Chapter;
   lastInChapter: boolean;
+  lastInLevel: boolean;
   prev: Lesson | null;
   next: Lesson | null;
   position: number;
@@ -115,9 +42,8 @@ export default function LessonView({
 }) {
   const t = THEMES[app.theme];
   const base = `/learn/${app.url}/${track.slug}`;
-  const practice = chapter.quiz?.questions.filter((q) => q.type !== "text" && q.type !== "code") ?? [];
   return (
-    <article className="relative overflow-hidden py-24 sm:py-32">
+    <article className="relative overflow-hidden py-24 sm:py-32" style={areaVars(app.theme)}>
       <div className={`absolute inset-0 -z-50 ${t.pageBg}`} />
       
       <JsonLd
@@ -154,16 +80,16 @@ export default function LessonView({
           <span>/</span>
           <Link href={base} className="hover:text-stone-800">{track.track}</Link>
           <span>/</span>
-          <span className="text-[#4A4F57]">Level {level}</span>
+          <span className="text-[#4A4F57]">Level {level.number}</span>
         </nav>
 
         <header className="mt-8">
           <span className={`inline-flex items-center rounded-lg bg-white px-2.5 py-1 text-[14px] font-bold ${t.accentText}`}>
             {chapter.title} · Lesson {position} of {total}
           </span>
-          <h1 className="mt-5 text-4xl font-black tracking-tight text-black sm:text-5xl">{lesson.title}</h1>
+          <h1 className="mt-5 text-[32px] font-black leading-[1.1] tracking-tight text-black [overflow-wrap:anywhere] sm:text-5xl">{lesson.title}</h1>
           <p className="mt-3 text-sm text-[#4A4F57]">
-            A free lesson from {app.name} · {track.track}, level {level} · updated {SITE_UPDATED_LABEL}
+            A free lesson from {app.name} · {track.track}, level {level.number} · updated {SITE_UPDATED_LABEL}
           </p>
           <p className="mt-1 text-xs text-[#4A4F57]">
             By the SwipeFuture team, founded by Colin ·{" "}
@@ -177,15 +103,26 @@ export default function LessonView({
         </header>
 
         <div className="mt-10 space-y-5 sm:space-y-6">
+          {position === 1 && level.setup && (
+            <Link href={`${base}/${SETUP_SLUG}`} className={`block rounded-[22px] bg-white p-5 text-[16px] font-semibold leading-7 text-[#121212] ${FOCUS}`}>
+              Want to write {track.track} on your own device? <span className="underline decoration-2 underline-offset-4">Open the setup guide</span>
+            </Link>
+          )}
           {lesson.blocks.map((b, i) => (
-            <BlockView key={i} block={b} area={app.theme} />
+            <BlockView key={i} block={b} area={app.theme} track={track.slug} />
           ))}
         </div>
 
-        {lastInChapter && chapter.quiz && practice.length > 0 && (
+        {lastInChapter && chapter.quiz && (
           <div className="mt-14">
-            <ChapterQuiz title={chapter.quiz.title} questions={practice as never} />
+            <QuizRunner quiz={chapter.quiz} label="Chapter quiz" track={track.slug} />
           </div>
+        )}
+        {lastInLevel && level.test && (
+          <Link href={`${base}/${testSlug(level.number)}`} className={`mt-8 block rounded-[22px] bg-white p-5 ${FOCUS}`}>
+            <span className="text-[14px] font-semibold text-[#4A4F57]">Finished level {level.number}?</span>
+            <span className="mt-1 block text-[17px] font-bold text-[#121212] underline decoration-2 underline-offset-4">Take the level test ({level.test.questions.length} tasks)</span>
+          </Link>
         )}
 
         {(app.theme === "finance" || app.theme === "growth") && <AdviceNote area={app.theme} className="mt-10" />}
@@ -206,7 +143,7 @@ export default function LessonView({
             </Link>
           ) : (
             <Link href={base} className={`rounded-[22px] p-5 text-right ${t.button}`}>
-              <span className="text-xs font-semibold opacity-70">You finished the free levels 🎉</span>
+              <span className="text-xs font-semibold opacity-70">You finished the free levels</span>
               <div className="mt-1 font-bold">Back to {track.track} →</div>
             </Link>
           )}
@@ -225,7 +162,7 @@ export default function LessonView({
                   </Link>
                 ))}
                 <Link href="/advisor" className="rounded-xl bg-white px-4 py-2 text-sm font-semibold text-stone-700">
-                  🧭 Learning Advisor
+                  Learning Advisor
                 </Link>
               </div>
             </div>
@@ -234,5 +171,101 @@ export default function LessonView({
 
       </div>
     </article>
+  );
+}
+
+// Frame for the pages around the lessons: setup guide and level tests.
+function ExtraPage({ app, track, crumb, title, intro, slug, children }: { app: LearnApp; track: Track; crumb: string; title: string; intro: string; slug: string; children: ReactNode }) {
+  const t = THEMES[app.theme];
+  const base = `/learn/${app.url}/${track.slug}`;
+  return (
+    <article className="relative overflow-hidden py-24 sm:py-32" style={areaVars(app.theme)}>
+      <div className={`absolute inset-0 -z-50 ${t.pageBg}`} />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Learn", item: `${SITE_URL}/learn` },
+            { "@type": "ListItem", position: 2, name: track.track, item: `${SITE_URL}${base}` },
+            { "@type": "ListItem", position: 3, name: crumb, item: `${SITE_URL}${base}/${slug}` },
+          ],
+        }}
+      />
+      <div className="relative mx-auto max-w-3xl px-5 sm:px-8">
+        <nav className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[#4A4F57] sm:text-sm">
+          <Link href="/learn" className="hover:text-stone-800">Learn</Link>
+          <span>/</span>
+          <Link href={base} className="hover:text-stone-800">{track.track}</Link>
+          <span>/</span>
+          <span>{crumb}</span>
+        </nav>
+        <header className="mt-8">
+          <h1 className="text-[32px] font-black leading-[1.1] tracking-tight text-black [overflow-wrap:anywhere] sm:text-5xl">{title}</h1>
+          <p className="mt-4 max-w-2xl text-[17px] leading-8 text-[#3a3a38]">{intro}</p>
+        </header>
+        <div className="mt-10">{children}</div>
+        {(app.theme === "finance" || app.theme === "growth") && <AdviceNote area={app.theme} className="mt-10" />}
+        <Link href={base} className={`mt-12 inline-block rounded-xl px-7 py-3.5 text-[16px] font-bold ${t.button}`}>Back to {track.track}</Link>
+      </div>
+    </article>
+  );
+}
+
+export function SetupView({ app, track, level }: { app: LearnApp; track: Track; level: Level }) {
+  if (!level.setup) return null;
+  return (
+    <ExtraPage
+      app={app}
+      track={track}
+      slug={SETUP_SLUG}
+      crumb="Setup guide"
+      title={level.setup.title}
+      intro={`Want to write ${track.track} on your own device? Theo shows you how, one step at a time. It’s optional: the lessons here work without any setup.`}
+    >
+      <SetupGuide setup={level.setup} />
+    </ExtraPage>
+  );
+}
+
+export function LevelTestView({ app, track, level }: { app: LearnApp; track: Track; level: Level }) {
+  if (!level.test) return null;
+  const { bonus } = level;
+  return (
+    <ExtraPage
+      app={app}
+      track={track}
+      slug={testSlug(level.number)}
+      crumb={`Level ${level.number} test`}
+      title={`${track.track} level ${level.number} test`}
+      intro={`${level.test.questions.length} tasks about everything in level ${level.number}. No account needed, and you can take it as often as you like.`}
+    >
+      <QuizRunner quiz={level.test} label="Level test" track={track.slug} />
+      {bonus && (
+        <section className="mt-14">
+          <div className="flex items-end gap-4">
+            <div className="min-w-0 flex-1">
+              <p className="text-[15px] font-bold text-[var(--deep)]">Bonus project</p>
+              <h2 className="mt-1 text-[22px] font-black leading-tight tracking-tight text-[#121212] [overflow-wrap:anywhere] sm:text-3xl">{bonus.title}</h2>
+              <p className="mt-2 text-[16px] leading-7 text-[#4A4F57]">{bonus.intro || "A fun way to use what you’ve learned so far. It’s optional: pick the idea you like most and take all the time you want."}</p>
+            </div>
+            <Mascot name={AREA_MASCOT[app.theme]} className="w-20 flex-none sm:w-24" />
+          </div>
+          <ol className="mt-6 space-y-4">
+            {bonus.ideas.map((idea, i) => (
+              <li key={i}>
+                <Card>
+                  <h3 className="flex items-start gap-3 text-[19px] font-extrabold leading-7 text-[#121212]">
+                    <span aria-hidden className="flex h-7 w-7 flex-none items-center justify-center rounded-full bg-[var(--soft)] text-[14px]">{i + 1}</span>
+                    <span className="min-w-0">{idea.title}</span>
+                  </h3>
+                  <p className="mt-2 text-[16px] leading-7 text-[#3a3a38]">{idea.description}</p>
+                </Card>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+    </ExtraPage>
   );
 }

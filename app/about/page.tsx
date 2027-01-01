@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/about" },
   title: "About SwipeFuture — Our Story & How We Make Lessons",
   description:
-    "Meet Colin, founder of SwipeFuture: why he builds it, the four skills that matter for the future, and how every one of the 2,590 lessons is made.",
+    "Meet Colin, founder of SwipeFuture: why he builds it, the four skills that matter for the future, and how the lessons are made.",
 };
 
 const STRUCTURED_DATA = [

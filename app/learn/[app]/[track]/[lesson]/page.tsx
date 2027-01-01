@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import LessonView from "@/components/learn/LessonView";
-import { allLessonParams, appByUrl, flatLessons, getTrack, lessonDescription } from "@/lib/learn";
+import LessonView, { LevelTestView, SetupView } from "@/components/learn/LessonView";
+import { allExtraParams, allLessonParams, appByUrl, extraPages, flatLessons, getTrack, lessonDescription } from "@/lib/learn";
 
 type Params = { app: string; track: string; lesson: string };
 
@@ -12,7 +12,15 @@ export const dynamicParams = false;
 const pickTitle = (variants: string[]) => variants.find((v) => v.length <= 60) ?? variants[variants.length - 1];
 
 export function generateStaticParams() {
-  return allLessonParams();
+  return [...allLessonParams(), ...allExtraParams()];
+}
+
+// the setup guide or a level test of the track
+function loadExtra(p: Params) {
+  const app = appByUrl(p.app);
+  const track = app && getTrack(app, p.track);
+  const page = track && extraPages(track).find((x) => x.slug === p.lesson);
+  return app && track && page ? { app, track, page } : null;
 }
 
 function load(p: Params) {
@@ -26,7 +34,24 @@ function load(p: Params) {
 }
 
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const d = load(await params);
+  const p = await params;
+  const extra = loadExtra(p);
+  if (extra) {
+    const { app, track, page } = extra;
+    const n = page.level.number;
+    return {
+      alternates: { canonical: `/learn/${app.url}/${track.slug}/${page.slug}` },
+      title:
+        page.kind === "setup"
+          ? pickTitle([`Set Up ${track.track} on Any Device | SwipeFuture`])
+          : pickTitle([`${track.track} Level ${n} Test: Free Practice | SwipeFuture`, `${track.track} Level ${n} Test | SwipeFuture`, `${track.track} Level ${n} Test`]),
+      description:
+        page.kind === "setup"
+          ? `How to set up ${track.track} on Windows, Mac, Linux, a tablet or a phone, one step at a time, up to your first program.`
+          : `${page.level.test?.questions.length} free ${track.track} tasks with explanations, about ${page.level.chapters.map((c) => c.title).join(", ")}.`,
+    };
+  }
+  const d = load(p);
   if (!d) return {};
   const { app, track, list, i } = d;
   const lesson = list[i].lesson;
@@ -46,18 +71,26 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
 }
 
 export default async function LessonPage({ params }: { params: Promise<Params> }) {
-  const d = load(await params);
+  const p = await params;
+  const extra = loadExtra(p);
+  if (extra) {
+    const View = extra.page.kind === "setup" ? SetupView : LevelTestView;
+    return <View app={extra.app} track={extra.track} level={extra.page.level} />;
+  }
+  const d = load(p);
   if (!d) notFound();
   const { app, track, list, i } = d;
   const cur = list[i];
+  const level = track.levels.find((l) => l.number === cur.level)!;
   return (
     <LessonView
       app={app}
       track={track}
       lesson={cur.lesson}
-      level={cur.level}
+      level={level}
       chapter={cur.chapter}
       lastInChapter={cur.lastInChapter}
+      lastInLevel={list[i + 1]?.level !== cur.level}
       prev={list[i - 1]?.lesson ?? null}
       next={list[i + 1]?.lesson ?? null}
       position={i + 1}

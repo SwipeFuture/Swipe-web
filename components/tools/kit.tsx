@@ -226,6 +226,7 @@ export function Chips<T extends string | number>({
         <button
           key={String(o)}
           type="button"
+          aria-pressed={o === value}
           onClick={() => onChange(o)}
           className={`rounded-xl border-2 px-4 py-2 text-[15px] font-bold transition-colors duration-200 ${
             o === value ? t.activeChip : "border-[#e6e6e3] bg-white text-[#3a3a38] hover:border-[#c9c9c5]"

@@ -7,8 +7,8 @@ export const SITE_DESCRIPTION =
 // Date of the last real content update — used as lastModified in the sitemap and as the
 // visible "Updated" date. Bump it when content changes (not on every deploy), so search
 // engines can trust it.
-export const SITE_UPDATED = "2026-11-05";
-export const SITE_UPDATED_LABEL = "November 2026";
+export const SITE_UPDATED = "2027-01-01";
+export const SITE_UPDATED_LABEL = "January 2027";
 
 // Google Search Console: paste the content value of the "HTML tag" verification method
 // here (only needed for a URL-prefix property; a domain property is verified via DNS).

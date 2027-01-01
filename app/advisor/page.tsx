@@ -1,20 +1,25 @@
 import type { Metadata } from "next";
-import Advisor, { type TrackInfo } from "@/components/tools/advisor/Advisor";
+import Advisor, { type SiteTrack } from "@/components/tools/advisor/Advisor";
 import { LEARN_APPS, flatLessons, getTrack, tracksOf } from "@/lib/learn";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/advisor" },
   title: "What Should I Learn? Free Learning Advisor | SwipeFuture",
   description:
-    "Answer four quick questions and get a personal learning path in coding, money, personal growth or AI — with free lessons to start today.",
+    "Tell Miso your goal in coding, money, personal growth or AI, take a short level test and get a learning path with free lessons. No account needed.",
 };
 
 export default function AdvisorPage() {
-  const tracks: TrackInfo[] = LEARN_APPS.flatMap((app) =>
-    tracksOf(app).map((e) => {
-      const t = getTrack(app, e.slug);
-      return { app: app.data, url: app.url, slug: e.slug, track: e.track, lessons: e.lessons, first: t ? flatLessons(t)[0]?.lesson.slug : undefined };
+  const site: SiteTrack[] = LEARN_APPS.flatMap((app) =>
+    tracksOf(app).flatMap((e) => {
+      const track = getTrack(app, e.slug);
+      if (!track) return [];
+      const url = `/learn/${app.url}/${e.slug}`;
+      const lessons = flatLessons(track);
+      // three per level are enough for "Next up"
+      const levels = [1, 2].map((n) => lessons.filter((l) => l.level === n).slice(0, 3).map(({ lesson }) => ({ url: `${url}/${lesson.slug}`, title: lesson.title })));
+      return [{ track: e.track, url, lessons: e.lessons, levels }];
     })
   );
-  return <Advisor tracks={tracks} />;
+  return <Advisor site={site} />;
 }

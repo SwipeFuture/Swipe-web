@@ -27,7 +27,7 @@ export default function LearnPage() {
             <span className="" style={{ color: "#0057C2" }}>today.</span>
           </h1>
           <p className="mt-6 max-w-2xl text-[18px] leading-8 text-[#3a3a38]">
-            The first two levels of every SwipeFuture track, free on the web: short lessons, real examples, quick checks and a quiz after every chapter. Pick a track and start.
+            The first two levels of every SwipeFuture track, free on the web: short lessons, real examples, tasks that explain every mistake and a quiz after every chapter. Pick a track and start.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link href="/advisor" className="rounded-xl bg-[#121212] px-7 py-3.5 text-[16px] font-bold text-white transition-colors hover:bg-[#2a2a2a]">

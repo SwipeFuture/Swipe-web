@@ -42,7 +42,7 @@ export default function About() {
               >
                 <span className="relative z-10 max-w-[70%] text-[26px] font-extrabold leading-none" style={{ fontStretch: "125%" }}>{a.name}</span>
                 <span className="relative z-10 mt-3 max-w-[70%] text-[16px] leading-7 text-[#3a3a38]">{a.text}</span>
-                <span className="relative z-10 mt-auto pt-5 text-[15px] font-bold" style={{ color: a.dark }}>See the {a.name} lessons →</span>
+                <span className="relative z-10 mt-auto max-w-[70%] pt-5 text-[15px] font-bold" style={{ color: a.dark }}>See the {a.name} lessons →</span>
                 <Mascot name={a.mascot} className="pointer-events-none absolute bottom-2 right-2 w-[28%] max-w-[140px]" />
               </Link>
             ))}

@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 
 // The personal part of the About page: a note from the founder, how SwipeFuture
-// started (sketches → website → four apps) and how lessons are made.
+// started (sketches → website → four apps → one app) and how lessons are made.
 
 function Reveal({ children, className = "", id }: { children: ReactNode; className?: string; id?: string }) {
   const ref = useRef<HTMLDivElement | null>(null);
@@ -126,10 +126,10 @@ const STORY: { title: string; body: ReactNode }[] = [
 ];
 
 const NUMBERS = [
-  { value: "4", label: "apps" },
+  { value: "4", label: "areas in one app" },
   { value: "35", label: "learning tracks" },
-  { value: "439", label: "levels" },
-  { value: "2,590", label: "lessons" },
+  { value: "400+", label: "levels in the app" },
+  { value: "2,500+", label: "lessons in the app" },
 ];
 
 const TIMELINE = [
@@ -156,12 +156,17 @@ const TIMELINE = [
   {
     when: "October 2026",
     title: "App Store & free lessons",
-    text: "All four apps were submitted to the App Store, and the first two levels of every track — 384 lessons — became free on the web, together with calculators, quizzes and a learning advisor.",
+    text: "All four apps were submitted to the App Store, and the first two levels of every track became free on the web, together with calculators, quizzes and a learning advisor.",
   },
   {
     when: "November 2026",
-    title: "Setbacks — and one big decision",
-    text: "The App Store review sent the apps back more than once. Every time we fixed what was asked and tried again. In the end the lesson was clear: four separate apps were the wrong shape. So we made the big decision to switch to one app — SwipeFuture, with Coding, Finance, Personal Growth and AI as areas in the same app, one account and one plan.",
+    title: "One big decision",
+    text: "Four separate apps turned out to be the wrong shape. So we made the big decision to switch to one app — SwipeFuture, with Coding, Finance, Personal Growth and AI as areas in the same app, one account and one plan.",
+  },
+  {
+    when: "December 2026",
+    title: "One app, built again",
+    text: "The four apps became four areas of one SwipeFuture, with one streak, one plan and one advisor: Miso. Every area got its own mascot. And we rewrote every lesson in a new format, with cards to swipe, gaps to fill, steps to put in order and mistakes to find.",
   },
   {
     when: "Next",
@@ -173,7 +178,7 @@ const TIMELINE = [
 const PROCESS = [
   { n: "01", title: "Map the whole path", text: "Every track is planned from zero to advanced before writing starts: levels, chapters and lessons, in the order that actually makes sense to learn them." },
   { n: "02", title: "Write the first level by hand", text: "The first level of a track sets the tone and the quality bar. Everything that follows is measured against it." },
-  { n: "03", title: "Same shape, every lesson", text: "Short cards, real examples, a quick check after every idea, a quiz after every chapter and a test after every level — so you always know where you are." },
+  { n: "03", title: "Same shape, every lesson", text: "Short cards, real examples, a quick check after every idea, a quiz after every chapter and, in almost every track, a test after every level — so you always know where you are." },
   { n: "04", title: "Check, test, fix", text: "Lessons and quiz answers are checked and tested in the app before they ship, though mistakes can still slip through. AI tools help us draft and double-check — every track is planned, reviewed and approved by us." },
   { n: "05", title: "Keep improving", text: "Feedback, reports from learners and new knowledge flow back into the lessons. Finance and personal-growth lessons are educational, never financial or medical advice." },
 ];

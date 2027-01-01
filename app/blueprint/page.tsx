@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import LearnBanner from "@/components/learn/LearnBanner";
 import Blueprint from "@/components/blueprint/Blueprint";
+import { LEARN_APPS, tracksOf } from "@/lib/learn";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/blueprint" },
@@ -9,6 +10,7 @@ export const metadata: Metadata = {
 };
 
 export default function BlueprintPage() {
+  const lessons = LEARN_APPS.flatMap((app) => tracksOf(app)).reduce((n, t) => n + t.lessons, 0);
   return (
     <>
       <Blueprint />
@@ -17,10 +19,10 @@ export default function BlueprintPage() {
           accent="growth"
           eyebrow="Put the blueprint into practice"
           title="Start building the skills — for free"
-          text="Find the path that fits your goal in four questions, then start with free lessons from SwipeFuture: coding, money, personal growth and AI."
+          text="Tell Miso, the learning advisor, what you want to reach. Then start with free lessons in coding, money, personal growth and AI."
           primary={{ href: "/advisor", label: "Find my learning path" }}
           secondary={[
-            { href: "/learn", label: "Browse 384 free lessons" },
+            { href: "/learn", label: `Browse ${lessons} free lessons` },
             { href: "/tools", label: "Free tools & quizzes" },
           ]}
         />

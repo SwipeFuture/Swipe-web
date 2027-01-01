@@ -97,7 +97,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-14 flex flex-wrap items-end justify-between gap-6 border-t-2 border-[#ececea] pt-6">
-          <p className="text-[14px] text-[#5c5c58]">© 2026 SwipeFuture</p>
+          <p className="text-[14px] text-[#5c5c58]">© 2026–2027 SwipeFuture</p>
           <div className="flex items-end gap-2" aria-hidden>
             {MASCOTS.map((m) => (
               // still pictures here, eight moving ones would be too much
